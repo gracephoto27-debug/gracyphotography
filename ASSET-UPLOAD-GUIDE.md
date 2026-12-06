@@ -16,7 +16,7 @@ Use this guide to upload photos and videos into the correct section. The website
 - [Wedding & Reception](assets/portfolio/wedding-reception/) — 36 wedding and reception photos
 - [Christian & Muslim Wedding](assets/portfolio/christian-muslim-wedding/) — six faith-wedding photos
 - [Pre & Post-Wedding](assets/portfolio/pre-post-wedding/) — ten couple photos
-- [Baby Shoot](assets/portfolio/baby-shoot/) — six baby photos
+- [Baby Shoot](assets/portfolio/baby-shoot/) — 11 baby photos
 - [Maternity Shoot](assets/portfolio/maternity-shoot/) — six maternity photos
 - [Housewarming / Grahapravesam](assets/portfolio/housewarming-grahapravesam/) — six housewarming photos
 - [Cinematic Videos](assets/cinematic-videos/) — six MP4 videos
@@ -106,13 +106,20 @@ Upload ten photos:
 The first four appear in the homepage Pre & Post-Wedding row. All ten appear on `pre-post-wedding.html`.
 
 ## 6. Baby Shoot — `assets/portfolio/baby-shoot/`
-Upload:
+Upload all 11 photos:
 - `baby-01.jpg`
 - `baby-02.jpg`
 - `baby-03.jpg`
 - `baby-04.jpg`
 - `baby-05.jpg`
 - `baby-06.jpg`
+- `baby-07.jpg`
+- `baby-08.jpg`
+- `baby-09.jpg`
+- `baby-10.jpg`
+- `baby-11.jpg`
+
+The first four appear in the homepage Baby Photography row. All 11 appear on `baby-shoot.html`.
 
 ## 7. Maternity Shoot — `assets/portfolio/maternity-shoot/`
 Upload:
