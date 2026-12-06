@@ -62,3 +62,10 @@ The shared `styles.css` applies this palette to the standalone Wedding & Recepti
 
 
 Theme scope note: the homepage keeps its original pre–Golden Hour theme; the five standalone portfolio/video pages use the Golden Hour palette.
+
+
+## Additional portfolio collections
+- Added a Christian & Muslim Wedding collection immediately after Wedding & Reception, with a dedicated `christian-muslim-wedding.html` gallery page.
+- Added a Housewarming / Grahapravesam collection immediately after Maternity Photography, with a dedicated `housewarming-grahapravesam.html` gallery page.
+- Each new page has six image-ready slots. The homepage rows show the first four images.
+- Upload paths and exact filenames are documented in `ASSET-UPLOAD-GUIDE.md` and in each new asset folder's `README.md`.

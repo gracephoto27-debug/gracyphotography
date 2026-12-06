@@ -75,3 +75,45 @@ Optional posters go into `assets/cinematic-videos/posters/`:
 5. Do not rename files after upload. Vercel will deploy the committed assets automatically if its Git integration is active.
 
 Recommended photo format: JPG or WebP, landscape/portrait crop appropriate to the frame, high quality but optimized for web. Recommended video format: MP4 (H.264 video + AAC audio).
+
+## 8. Christian & Muslim Wedding — `assets/portfolio/christian-muslim-wedding/`
+
+Create/upload these six JPG photographs in this exact folder. Use the exact filenames:
+
+| Save filename | Suggested image content |
+|---|---|
+| `faith-wedding-01.jpg` | Christian wedding couple / main wedding story |
+| `faith-wedding-02.jpg` | Church ceremony, vows or ring exchange |
+| `faith-wedding-03.jpg` | Christian bride and groom portraits |
+| `faith-wedding-04.jpg` | Muslim Nikah ceremony |
+| `faith-wedding-05.jpg` | Muslim bride and groom portraits |
+| `faith-wedding-06.jpg` | Wedding reception, family blessings or celebration |
+
+The first four images appear in the homepage collection row. All six appear on `christian-muslim-wedding.html`.
+
+Folder link: [Christian & Muslim Wedding assets](assets/portfolio/christian-muslim-wedding/).
+
+## 9. Housewarming / Grahapravesam — `assets/portfolio/housewarming-grahapravesam/`
+
+Create/upload these six JPG photographs in this exact folder. Use the exact filenames:
+
+| Save filename | Suggested image content |
+|---|---|
+| `housewarming-01.jpg` | Main Grahapravesam / family entering the new home |
+| `housewarming-02.jpg` | Pooja setup, kalasam or sacred home rituals |
+| `housewarming-03.jpg` | Family blessings or traditional ceremony |
+| `housewarming-04.jpg` | Milk boiling / new-home celebration |
+| `housewarming-05.jpg` | Couple or family portrait in the new home |
+| `housewarming-06.jpg` | Full family celebration photograph |
+
+The first four images appear in the homepage collection row. All six appear on `housewarming-grahapravesam.html`.
+
+Folder link: [Housewarming / Grahapravesam assets](assets/portfolio/housewarming-grahapravesam/).
+
+
+## Uploading the two new collections
+1. Open the matching folder link above.
+2. Choose **Add file → Upload files**.
+3. Upload the image using the exact filename in the guide.
+4. Commit the uploads to the `main` branch.
+5. Do not change the names or folder paths. The website already links to these paths.

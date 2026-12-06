@@ -1314,3 +1314,18 @@ body.golden-hour-page .floating-socials a, body.golden-hour-page .floating-socia
 #cinematic-stories .cinematic-footnote {
   color:#827565;
 }
+
+
+/* New Grace Photography portfolio collections — warm Golden Hour image placeholders */
+.faith-wedding-slot-one:before,.faith-wedding-page-slot-1:before{background:radial-gradient(ellipse at 55% 24%,#e7c995,transparent 36%),linear-gradient(140deg,#8d6545,#4f3322 58%,#21150e)}
+.faith-wedding-slot-two:before,.faith-wedding-page-slot-2:before{background:radial-gradient(ellipse at 38% 27%,#eed7aa,transparent 35%),linear-gradient(135deg,#6b5941,#a87d50 54%,#2a1c14)}
+.faith-wedding-slot-three:before,.faith-wedding-page-slot-3:before{background:radial-gradient(ellipse at 68% 25%,#e9c58e,transparent 34%),linear-gradient(140deg,#3d3028,#8d6544 56%,#1d1510)}
+.faith-wedding-slot-four:before,.faith-wedding-page-slot-4:before{background:radial-gradient(ellipse at 32% 28%,#f0d6a5,transparent 36%),linear-gradient(135deg,#a8794b,#573722 58%,#21150e)}
+.faith-wedding-page-slot-5:before{background:radial-gradient(ellipse at 55% 22%,#dcb982,transparent 34%),linear-gradient(140deg,#55463a,#9a7149 55%,#20160f)}
+.faith-wedding-page-slot-6:before{background:radial-gradient(ellipse at 42% 25%,#ecd3a3,transparent 35%),linear-gradient(135deg,#8c6547,#483020 60%,#1e150f)}
+.housewarming-slot-one:before,.housewarming-page-slot-1:before{background:radial-gradient(ellipse at 52% 24%,#f0d7a4,transparent 35%),linear-gradient(140deg,#b48755,#67452b 56%,#25180f)}
+.housewarming-slot-two:before,.housewarming-page-slot-2:before{background:radial-gradient(ellipse at 38% 28%,#e9c991,transparent 36%),linear-gradient(140deg,#8c7650,#b88b56 55%,#2c1c11)}
+.housewarming-slot-three:before,.housewarming-page-slot-3:before{background:radial-gradient(ellipse at 65% 27%,#f3d9a9,transparent 35%),linear-gradient(140deg,#806044,#493222 57%,#1d150f)}
+.housewarming-slot-four:before,.housewarming-page-slot-4:before{background:radial-gradient(ellipse at 35% 25%,#e4c08d,transparent 35%),linear-gradient(135deg,#a47a50,#62452e 59%,#21160f)}
+.housewarming-page-slot-5:before{background:radial-gradient(ellipse at 55% 23%,#f0d7a8,transparent 35%),linear-gradient(135deg,#65513d,#a17a4e 56%,#23170f)}
+.housewarming-page-slot-6:before{background:radial-gradient(ellipse at 45% 30%,#e8cda1,transparent 36%),linear-gradient(140deg,#8a6846,#493222 59%,#20160f)}
