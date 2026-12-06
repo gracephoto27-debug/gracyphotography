@@ -13,7 +13,7 @@ Use this guide to upload photos and videos into the correct section. The website
 
 ## Upload folders
 - [Featured Gallery](assets/gallery/) — five additional homepage gallery photos
-- [Wedding & Reception](assets/portfolio/wedding-reception/) — six wedding photos
+- [Wedding & Reception](assets/portfolio/wedding-reception/) — 36 wedding and reception photos
 - [Pre & Post-Wedding](assets/portfolio/pre-post-wedding/) — six couple photos
 - [Baby Shoot](assets/portfolio/baby-shoot/) — six baby photos
 - [Maternity Shoot](assets/portfolio/maternity-shoot/) — six maternity photos
@@ -38,8 +38,52 @@ These are already linked:
 Gallery image 01 already uses `assets/wedding-feature.png`.
 
 ## 3. Wedding & Reception — `assets/portfolio/wedding-reception/`
-Upload:
-`wedding-01.jpg`, `wedding-02.jpg`, `wedding-03.jpg`, `wedding-04.jpg`, `wedding-05.jpg`, `wedding-06.jpg`.
+
+Upload all 36 photographs into this exact folder. Rename them in sequence from the first image to the last image:
+
+```
+wedding-01.jpg
+wedding-02.jpg
+wedding-03.jpg
+wedding-04.jpg
+wedding-05.jpg
+wedding-06.jpg
+wedding-07.jpg
+wedding-08.jpg
+wedding-09.jpg
+wedding-10.jpg
+wedding-11.jpg
+wedding-12.jpg
+wedding-13.jpg
+wedding-14.jpg
+wedding-15.jpg
+wedding-16.jpg
+wedding-17.jpg
+wedding-18.jpg
+wedding-19.jpg
+wedding-20.jpg
+wedding-21.jpg
+wedding-22.jpg
+wedding-23.jpg
+wedding-24.jpg
+wedding-25.jpg
+wedding-26.jpg
+wedding-27.jpg
+wedding-28.jpg
+wedding-29.jpg
+wedding-30.jpg
+wedding-31.jpg
+wedding-32.jpg
+wedding-33.jpg
+wedding-34.jpg
+wedding-35.jpg
+wedding-36.jpg
+```
+
+The homepage Wedding & Reception row displays `wedding-01.jpg` to `wedding-04.jpg`. The separate `wedding-reception.html` page displays all 36 photographs in a gallery grid.
+
+Upload folder: [Wedding & Reception assets](assets/portfolio/wedding-reception/).
+
 
 ## 4. Pre & Post-Wedding — `assets/portfolio/pre-post-wedding/`
 Upload:
