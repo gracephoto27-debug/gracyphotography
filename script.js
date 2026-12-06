@@ -59,3 +59,42 @@ document.querySelectorAll('.cinematic-video-frame[data-video-src]').forEach(fram
     if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
   });
 });
+
+// YouTube cinematic films: open in an on-page modal and stop playback when closed.
+const youtubeModal=document.getElementById('youtubeVideoModal');
+const youtubeModalFrame=document.getElementById('youtubeVideoModalFrame');
+const closeYouTubeModal=()=>{
+  if(!youtubeModal||!youtubeModalFrame)return;
+  youtubeModal.classList.remove('is-open');
+  youtubeModal.setAttribute('aria-hidden','true');
+  youtubeModalFrame.replaceChildren();
+  document.body.classList.remove('video-modal-open');
+};
+const openYouTubeModal=frame=>{
+  const videoId=frame.dataset.youtubeId;
+  if(!videoId||!youtubeModal||!youtubeModalFrame)return;
+  const player=document.createElement('iframe');
+  player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&rel=0&modestbranding=1';
+  player.title=frame.dataset.videoTitle||'Grace Photography cinematic video';
+  player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  player.referrerPolicy='strict-origin-when-cross-origin';
+  player.allowFullscreen=true;
+  youtubeModalFrame.replaceChildren(player);
+  youtubeModal.classList.add('is-open');
+  youtubeModal.setAttribute('aria-hidden','false');
+  document.body.classList.add('video-modal-open');
+  youtubeModal.querySelector('.youtube-video-modal-close')?.focus();
+};
+document.querySelectorAll('.cinematic-video-frame[data-youtube-id]').forEach(frame=>{
+  const activate=()=>openYouTubeModal(frame);
+  frame.addEventListener('click',activate);
+  frame.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
+  });
+});
+if(youtubeModal){
+  youtubeModal.querySelectorAll('[data-video-close]').forEach(control=>control.addEventListener('click',closeYouTubeModal));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&youtubeModal.classList.contains('is-open'))closeYouTubeModal();
+  });
+}
