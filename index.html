@@ -153,18 +153,18 @@
       </div>
       <div class="cinematic-grid home-cinematic-grid">
         <article class="cinematic-video-card">
-          <div class="cinematic-video-frame cinematic-art-one" aria-label="Cinematic video one" data-video-src="assets/cinematic-videos/film-01.mp4" data-video-poster="assets/cinematic-videos/posters/film-01.jpg" role="button" tabindex="0">
+          <div class="cinematic-video-frame cinematic-youtube-frame" aria-label="Play A Day to Remember wedding film" data-youtube-id="NiDN3NzhPak" data-video-title="A Day to Remember" role="button" tabindex="0">
+            <img class="cinematic-video-thumbnail" src="https://img.youtube.com/vi/NiDN3NzhPak/hqdefault.jpg" alt="A Day to Remember — Grace Photography wedding film thumbnail">
             <span class="cinematic-frame-label">FILM 01 <i>·</i> WEDDING STORIES</span>
             <span class="cinematic-play-mark" aria-hidden="true">▶</span>
-            <span class="cinematic-add-note">VIDEO SLOT · ADD CLIP</span>
           </div>
           <div class="cinematic-video-caption"><span>01 / WEDDING FILM</span><b>A Day to Remember</b></div>
         </article>
         <article class="cinematic-video-card">
-          <div class="cinematic-video-frame cinematic-art-two" aria-label="Cinematic video two" data-video-src="assets/cinematic-videos/film-02.mp4" data-video-poster="assets/cinematic-videos/posters/film-02.jpg" role="button" tabindex="0">
+          <div class="cinematic-video-frame cinematic-youtube-frame" aria-label="Play Moments in Motion celebration film" data-youtube-id="FPJsev2NLVk" data-video-title="Moments in Motion" role="button" tabindex="0">
+            <img class="cinematic-video-thumbnail" src="https://img.youtube.com/vi/FPJsev2NLVk/hqdefault.jpg" alt="Moments in Motion — Grace Photography celebration film thumbnail">
             <span class="cinematic-frame-label">FILM 02 <i>·</i> CELEBRATION FILM</span>
             <span class="cinematic-play-mark" aria-hidden="true">▶</span>
-            <span class="cinematic-add-note">VIDEO SLOT · ADD CLIP</span>
           </div>
           <div class="cinematic-video-caption"><span>02 / CELEBRATION FILM</span><b>Moments in Motion</b></div>
         </article>
@@ -301,6 +301,13 @@
   </footer>
 
   <div class="floating-socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/instagram-icon.png" alt=""></a><a href="https://wa.me/919841484476" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/whatsapp-icon.png" alt=""></a></div>
+  <div class="youtube-video-modal" id="youtubeVideoModal" aria-hidden="true">
+    <div class="youtube-video-modal-backdrop" data-video-close></div>
+    <div class="youtube-video-modal-dialog" role="dialog" aria-modal="true" aria-label="Cinematic video player">
+      <button class="youtube-video-modal-close" type="button" aria-label="Close video" data-video-close>×</button>
+      <div class="youtube-video-modal-frame" id="youtubeVideoModalFrame"></div>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
