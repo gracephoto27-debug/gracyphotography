@@ -98,3 +98,118 @@ if(youtubeModal){
     if(event.key==='Escape'&&youtubeModal.classList.contains('is-open'))closeYouTubeModal();
   });
 }
+
+// Mobile-only image lightbox for portfolio galleries across all pages.
+(()=>{
+  const mobilePhotos=window.matchMedia('(max-width: 650px)');
+  if(!mobilePhotos.matches) return;
+
+  const imageSelector='main img:not(.cinematic-video-thumbnail):not(.cinematic-video-player)';
+  const getPageImages=()=>[...document.querySelectorAll(imageSelector)].filter(img=>{
+    if(!img.getAttribute('src')||img.closest('.cinematic-video-frame')) return false;
+    if(img.closest('.youtube-video-modal')) return false;
+    return true;
+  });
+
+  const viewer=document.createElement('div');
+  viewer.className='mobile-photo-viewer';
+  viewer.setAttribute('role','dialog');
+  viewer.setAttribute('aria-modal','true');
+  viewer.setAttribute('aria-label','Photo preview');
+  viewer.setAttribute('aria-hidden','true');
+  viewer.innerHTML='<button class="mobile-photo-viewer-close" type="button" aria-label="Close photo preview">×</button><button class="mobile-photo-viewer-arrow prev" type="button" aria-label="Previous photo">‹</button><div class="mobile-photo-viewer-stage"><img class="mobile-photo-viewer-image" alt=""></div><button class="mobile-photo-viewer-arrow next" type="button" aria-label="Next photo">›</button><div class="mobile-photo-viewer-footer"><span class="mobile-photo-viewer-caption"></span><span class="mobile-photo-viewer-count"></span></div>';
+  document.body.appendChild(viewer);
+
+  const preview=viewer.querySelector('.mobile-photo-viewer-image');
+  const caption=viewer.querySelector('.mobile-photo-viewer-caption');
+  const count=viewer.querySelector('.mobile-photo-viewer-count');
+  const closeButton=viewer.querySelector('.mobile-photo-viewer-close');
+  const previousButton=viewer.querySelector('.mobile-photo-viewer-arrow.prev');
+  const nextButton=viewer.querySelector('.mobile-photo-viewer-arrow.next');
+  let photos=[],activeIndex=0,lastFocused=null,touchStartX=0,touchStartY=0;
+
+  const showPhoto=index=>{
+    if(!photos.length) return;
+    activeIndex=(index+photos.length)%photos.length;
+    const source=photos[activeIndex];
+    preview.src=source.currentSrc||source.src;
+    preview.alt=source.alt||'Grace Photography portfolio photograph';
+    caption.textContent=source.alt||'Grace Photography';
+    count.textContent=(activeIndex+1)+' / '+photos.length;
+    previousButton.disabled=photos.length<2;
+    nextButton.disabled=photos.length<2;
+    [1,-1].forEach(offset=>{
+      const neighbour=photos[(activeIndex+offset+photos.length)%photos.length];
+      if(neighbour&&neighbour.dataset.viewerPreloaded!=='true'){
+        const preload=new Image();
+        preload.src=neighbour.currentSrc||neighbour.src;
+        neighbour.dataset.viewerPreloaded='true';
+      }
+    });
+  };
+
+  const openViewer=source=>{
+    photos=getPageImages();
+    activeIndex=photos.indexOf(source);
+    if(activeIndex<0){
+      const tile=source.closest('.collection-tile,.featured-gallery-card');
+      const tileImage=tile?.querySelector('img:not(.cinematic-video-thumbnail)');
+      if(!tileImage) return;
+      photos=getPageImages();
+      activeIndex=photos.indexOf(tileImage);
+    }
+    if(activeIndex<0||!photos.length) return;
+    lastFocused=document.activeElement;
+    showPhoto(activeIndex);
+    viewer.classList.add('is-open');
+    viewer.setAttribute('aria-hidden','false');
+    document.body.classList.add('mobile-photo-viewer-open');
+    closeButton.focus({preventScroll:true});
+  };
+
+  const closeViewer=()=>{
+    if(!viewer.classList.contains('is-open')) return;
+    viewer.classList.remove('is-open');
+    viewer.setAttribute('aria-hidden','true');
+    preview.removeAttribute('src');
+    document.body.classList.remove('mobile-photo-viewer-open');
+    if(lastFocused&&typeof lastFocused.focus==='function') lastFocused.focus({preventScroll:true});
+  };
+
+  document.addEventListener('click',event=>{
+    if(!mobilePhotos.matches||viewer.contains(event.target)) return;
+    const image=event.target.closest(imageSelector);
+    const tile=event.target.closest('.collection-tile,.featured-gallery-card');
+    const source=image||tile?.querySelector('img:not(.cinematic-video-thumbnail)');
+    if(!source||source.closest('.cinematic-video-frame')||source.closest('.youtube-video-modal')) return;
+    if(!source.getAttribute('src')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openViewer(source);
+  },true);
+
+  closeButton.addEventListener('click',closeViewer);
+  previousButton.addEventListener('click',()=>showPhoto(activeIndex-1));
+  nextButton.addEventListener('click',()=>showPhoto(activeIndex+1));
+  viewer.addEventListener('click',event=>{if(event.target===viewer) closeViewer();});
+  document.addEventListener('keydown',event=>{
+    if(!viewer.classList.contains('is-open')) return;
+    if(event.key==='Escape') closeViewer();
+    if(event.key==='ArrowLeft') showPhoto(activeIndex-1);
+    if(event.key==='ArrowRight') showPhoto(activeIndex+1);
+  });
+  viewer.addEventListener('touchstart',event=>{
+    if(!viewer.classList.contains('is-open')) return;
+    touchStartX=event.changedTouches[0].clientX;
+    touchStartY=event.changedTouches[0].clientY;
+  },{passive:true});
+  viewer.addEventListener('touchend',event=>{
+    if(!viewer.classList.contains('is-open')) return;
+    const deltaX=event.changedTouches[0].clientX-touchStartX;
+    const deltaY=event.changedTouches[0].clientY-touchStartY;
+    if(Math.abs(deltaX)>45&&Math.abs(deltaX)>Math.abs(deltaY)){
+      showPhoto(activeIndex+(deltaX<0?1:-1));
+    }
+  },{passive:true});
+  mobilePhotos.addEventListener?.('change',event=>{if(!event.matches) closeViewer();});
+})();
