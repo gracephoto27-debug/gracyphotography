@@ -4,20 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#5A2F16">
-  <meta name="description" content="Explore Grace Photography collections — wedding and reception, pre and post-wedding, baby, maternity, housewarming and puberty photography in Adyar, Chennai.">
-  <title>Portfolio | Grace Photography, Chennai</title>
+  
+  <link rel="preload" as="image" href="assets/wedding-feature.png" fetchpriority="high">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://gracyphotography.vercel.app/">
+  <link rel="icon" type="image/png" href="/assets/grace-photography-logo.png">
+  <link rel="apple-touch-icon" href="/assets/grace-photography-logo.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grace Photography">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Wedding Photographer in Adyar, Chennai | Grace Photography">
+  <meta property="og:description" content="Grace Photography captures weddings, receptions, baby, maternity and family celebrations in Adyar, Chennai. Explore our portfolio and enquire for your date.">
+  <meta property="og:url" content="https://gracyphotography.vercel.app/">
+  <meta property="og:image" content="https://gracyphotography.vercel.app/assets/wedding-feature.png">
+  <meta property="og:image:alt" content="Grace Photography wedding photography in Chennai">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wedding Photographer in Adyar, Chennai | Grace Photography">
+  <meta name="twitter:description" content="Grace Photography captures weddings, receptions, baby, maternity and family celebrations in Adyar, Chennai. Explore our portfolio and enquire for your date.">
+  <meta name="twitter:image" content="https://gracyphotography.vercel.app/assets/wedding-feature.png">
+  <meta name="description" content="Grace Photography captures weddings, receptions, baby, maternity and family celebrations in Adyar, Chennai. Explore our portfolio and enquire for your date.">
+  <title>Wedding Photographer in Adyar, Chennai | Grace Photography</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Grace Photography","alternateName":"கிரேஸ் போட்டோகிராபி","description":"Grace Photography captures weddings, receptions, baby, maternity and family celebrations in Adyar, Chennai. Explore our portfolio and enquire for your date.","url":"https://gracyphotography.vercel.app/","image":"https://gracyphotography.vercel.app/assets/wedding-feature.png","telephone":"+91 98414 84476","address":{"@type":"PostalAddress","streetAddress":"76, Ellaiamman Koil St, Shastri Nagar, Adyar","addressLocality":"Chennai","addressRegion":"Tamil Nadu","postalCode":"600020","addressCountry":"IN"},"sameAs":["https://www.instagram.com/gracephotography_chennai?bqrl=MTZpMm96ano0eTZ5cg==","https://maps.app.goo.gl/GRBkMh6bg4hX7XDs6"],"areaServed":{"@type":"City","name":"Chennai"}}</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header" id="header">
     <a class="brand" href="#home" aria-label="Grace Photography home">
-      <img src="assets/grace-photography-logo.png" alt="Grace Photography logo">
+      <img src="assets/grace-photography-logo.png" alt="Grace Photography logo" decoding="async" fetchpriority="high">
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" id="mainNav">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <a class="active" href="#home">Home</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#featured-gallery">Gallery</a>
@@ -27,12 +48,12 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
-      <a class="social-outline" href="https://www.instagram.com/gracephotography_chennai?bqrl=MTZpMm96ano0eTZ5cg==" target="_blank" rel="noopener"><img src="assets/instagram-icon.png" alt="">Instagram</a>
-      <a class="social-outline" href="https://wa.me/919841484476" target="_blank" rel="noopener"><img src="assets/whatsapp-icon.png" alt="">WhatsApp Us</a>
+      <a class="social-outline" href="https://www.instagram.com/gracephotography_chennai?bqrl=MTZpMm96ano0eTZ5cg==" target="_blank" rel="noopener noreferrer"><img src="assets/instagram-icon.png" alt="" decoding="async">Instagram</a>
+      <a class="social-outline" href="https://wa.me/919841484476" target="_blank" rel="noopener noreferrer"><img src="assets/whatsapp-icon.png" alt="" decoding="async">WhatsApp Us</a>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero" id="home" aria-label="Featured wedding photography">
       <div class="hero-slides">
         <article class="hero-slide active" style="--slide-image:url('assets/wedding-feature.png')">
@@ -49,7 +70,7 @@
           <div class="hero-shade"></div>
           <div class="hero-content">
             <p class="eyebrow hero-kicker">CAPTURING</p>
-            <h1 class="hero-title"><span class="hero-script">Timeless</span><span class="hero-serif">Memories</span></h1>
+            <p class="hero-title" aria-hidden="true"><span class="hero-script">Timeless</span><span class="hero-serif">Memories</span></h1>
             <p class="hero-tagline">THAT LAST FOREVER</p>
             <a class="hero-portfolio-button" href="#portfolio">View Portfolio <b>→</b></a>
           </div>
@@ -59,7 +80,7 @@
           <div class="hero-shade"></div>
           <div class="hero-content">
             <p class="eyebrow hero-kicker">CAPTURING</p>
-            <h1 class="hero-title"><span class="hero-script">Timeless</span><span class="hero-serif">Memories</span></h1>
+            <p class="hero-title" aria-hidden="true"><span class="hero-script">Timeless</span><span class="hero-serif">Memories</span></h1>
             <p class="hero-tagline">THAT LAST FOREVER</p>
             <a class="hero-portfolio-button" href="#portfolio">View Portfolio <b>→</b></a>
           </div>
@@ -84,64 +105,64 @@
       <section class="collection-row section-pad" id="wedding-reception">
         <div class="collection-heading"><div><p class="eyebrow">01 · THE CELEBRATION</p><h2>Wedding &amp; Reception <em>Photography</em></h2><p>From sacred rituals to joyful celebrations, every chapter of your wedding story.</p></div><a class="collection-more" href="wedding-reception.html">VIEW MORE <span>→</span></a></div>
         <div class="collection-grid">
-          <a class="collection-tile wedding-slot-one" href="wedding-reception.html"><img class="tile-photo" src="assets/portfolio/wedding-reception/wedding-01.jpg" alt="Wedding and reception photography 01" loading="lazy" data-asset-fallback><span class="tile-index">01</span><span class="tile-label">Wedding Stories</span></a>
-          <a class="collection-tile wedding-slot-two" href="wedding-reception.html"><img class="tile-photo" src="assets/portfolio/wedding-reception/wedding-02.jpg" alt="Wedding and reception photography 02" loading="lazy" data-asset-fallback><span class="tile-index">02</span><span class="tile-label">Wedding Portraits</span></a>
-          <a class="collection-tile wedding-slot-three" href="wedding-reception.html"><img class="tile-photo" src="assets/portfolio/wedding-reception/wedding-03.jpg" alt="Wedding and reception photography 03" loading="lazy" data-asset-fallback><span class="tile-index">03</span><span class="tile-label">Ceremony Moments</span></a>
-          <a class="collection-tile wedding-slot-four" href="wedding-reception.html"><img class="tile-photo" src="assets/portfolio/wedding-reception/wedding-04.jpg" alt="Wedding and reception photography 04" loading="lazy" data-asset-fallback><span class="tile-index">04</span><span class="tile-label">Reception Stories</span></a>
+          <a class="collection-tile wedding-slot-one" href="wedding-reception.html"><img class="tile-photo" src="assets/portfolio/wedding-reception/wedding-01.jpg" alt="Wedding and reception photography 01" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">01</span><span class="tile-label">Wedding Stories</span></a>
+          <a class="collection-tile wedding-slot-two" href="wedding-reception.html"><img class="tile-photo" src="assets/portfolio/wedding-reception/wedding-02.jpg" alt="Wedding and reception photography 02" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">02</span><span class="tile-label">Wedding Portraits</span></a>
+          <a class="collection-tile wedding-slot-three" href="wedding-reception.html"><img class="tile-photo" src="assets/portfolio/wedding-reception/wedding-03.jpg" alt="Wedding and reception photography 03" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">03</span><span class="tile-label">Ceremony Moments</span></a>
+          <a class="collection-tile wedding-slot-four" href="wedding-reception.html"><img class="tile-photo" src="assets/portfolio/wedding-reception/wedding-04.jpg" alt="Wedding and reception photography 04" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">04</span><span class="tile-label">Reception Stories</span></a>
         </div>
       </section>
       <section class="collection-row section-pad" id="christian-muslim-wedding">
         <div class="collection-heading"><div><p class="eyebrow">02 · CELEBRATIONS ACROSS FAITHS</p><h2>Christian &amp; Muslim Wedding <em>Photography</em></h2><p>Thoughtful coverage of church ceremonies, Nikah traditions, family blessings and joyful wedding celebrations.</p></div><a class="collection-more" href="christian-muslim-wedding.html">VIEW MORE <span>→</span></a></div>
         <div class="collection-grid">
-          <a class="collection-tile faith-wedding-slot-one" href="christian-muslim-wedding.html"><img class="tile-photo" src="assets/portfolio/christian-muslim-wedding/faith-wedding-01.jpg" alt="Christian wedding couple story 01" loading="lazy" data-asset-fallback><span class="tile-index">01</span><span class="tile-label">Christian Wedding</span></a>
-          <a class="collection-tile faith-wedding-slot-two" href="christian-muslim-wedding.html"><img class="tile-photo" src="assets/portfolio/christian-muslim-wedding/faith-wedding-02.jpg" alt="Christian church wedding ceremony 02" loading="lazy" data-asset-fallback><span class="tile-index">02</span><span class="tile-label">Church Ceremony</span></a>
-          <a class="collection-tile faith-wedding-slot-three" href="christian-muslim-wedding.html"><img class="tile-photo" src="assets/portfolio/christian-muslim-wedding/faith-wedding-03.jpg" alt="Muslim wedding Nikah celebration 03" loading="lazy" data-asset-fallback><span class="tile-index">03</span><span class="tile-label">Muslim Wedding</span></a>
-          <a class="collection-tile faith-wedding-slot-four" href="christian-muslim-wedding.html"><img class="tile-photo" src="assets/portfolio/christian-muslim-wedding/faith-wedding-04.jpg" alt="Muslim Nikah and wedding celebration 04" loading="lazy" data-asset-fallback><span class="tile-index">04</span><span class="tile-label">Nikah &amp; Reception</span></a>
+          <a class="collection-tile faith-wedding-slot-one" href="christian-muslim-wedding.html"><img class="tile-photo" src="assets/portfolio/christian-muslim-wedding/faith-wedding-01.jpg" alt="Christian wedding couple story 01" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">01</span><span class="tile-label">Christian Wedding</span></a>
+          <a class="collection-tile faith-wedding-slot-two" href="christian-muslim-wedding.html"><img class="tile-photo" src="assets/portfolio/christian-muslim-wedding/faith-wedding-02.jpg" alt="Christian church wedding ceremony 02" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">02</span><span class="tile-label">Church Ceremony</span></a>
+          <a class="collection-tile faith-wedding-slot-three" href="christian-muslim-wedding.html"><img class="tile-photo" src="assets/portfolio/christian-muslim-wedding/faith-wedding-03.jpg" alt="Muslim wedding Nikah celebration 03" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">03</span><span class="tile-label">Muslim Wedding</span></a>
+          <a class="collection-tile faith-wedding-slot-four" href="christian-muslim-wedding.html"><img class="tile-photo" src="assets/portfolio/christian-muslim-wedding/faith-wedding-04.jpg" alt="Muslim Nikah and wedding celebration 04" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">04</span><span class="tile-label">Nikah &amp; Reception</span></a>
         </div>
       </section>
       <section class="collection-row section-pad" id="pre-post-wedding">
         <div class="collection-heading"><div><p class="eyebrow">03 · THE CONNECTION</p><h2>Pre &amp; Post-Wedding <em>Stories</em></h2><p>Natural chemistry, intimate portraits and cinematic couple stories before and after the wedding.</p></div><a class="collection-more" href="pre-post-wedding.html">VIEW MORE <span>→</span></a></div>
         <div class="collection-grid">
-          <a class="collection-tile couple-slot-one" href="pre-post-wedding.html"><img class="tile-photo" src="assets/portfolio/pre-post-wedding/couple-01.jpg" alt="Pre and post wedding couple photography 01" loading="lazy" data-asset-fallback><span class="tile-index">01</span><span class="tile-label">Couple Stories</span></a>
-          <a class="collection-tile couple-slot-two" href="pre-post-wedding.html"><img class="tile-photo" src="assets/portfolio/pre-post-wedding/couple-02.jpg" alt="Pre and post wedding couple photography 02" loading="lazy" data-asset-fallback><span class="tile-index">02</span><span class="tile-label">Pre-Wedding</span></a>
-          <a class="collection-tile couple-slot-three" href="pre-post-wedding.html"><img class="tile-photo" src="assets/portfolio/pre-post-wedding/couple-03.jpg" alt="Pre and post wedding couple photography 03" loading="lazy" data-asset-fallback><span class="tile-index">03</span><span class="tile-label">Portraits</span></a>
-          <a class="collection-tile couple-slot-four" href="pre-post-wedding.html"><img class="tile-photo" src="assets/portfolio/pre-post-wedding/couple-04.jpg" alt="Pre and post wedding couple photography 04" loading="lazy" data-asset-fallback><span class="tile-index">04</span><span class="tile-label">Post-Wedding</span></a>
+          <a class="collection-tile couple-slot-one" href="pre-post-wedding.html"><img class="tile-photo" src="assets/portfolio/pre-post-wedding/couple-01.jpg" alt="Pre and post wedding couple photography 01" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">01</span><span class="tile-label">Couple Stories</span></a>
+          <a class="collection-tile couple-slot-two" href="pre-post-wedding.html"><img class="tile-photo" src="assets/portfolio/pre-post-wedding/couple-02.jpg" alt="Pre and post wedding couple photography 02" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">02</span><span class="tile-label">Pre-Wedding</span></a>
+          <a class="collection-tile couple-slot-three" href="pre-post-wedding.html"><img class="tile-photo" src="assets/portfolio/pre-post-wedding/couple-03.jpg" alt="Pre and post wedding couple photography 03" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">03</span><span class="tile-label">Portraits</span></a>
+          <a class="collection-tile couple-slot-four" href="pre-post-wedding.html"><img class="tile-photo" src="assets/portfolio/pre-post-wedding/couple-04.jpg" alt="Pre and post wedding couple photography 04" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">04</span><span class="tile-label">Post-Wedding</span></a>
         </div>
       </section>
       <section class="collection-row section-pad" id="baby-shoot">
         <div class="collection-heading"><div><p class="eyebrow">04 · LITTLE BEGINNINGS</p><h2>Baby <em>Photography</em></h2><p>Soft, joyful portraits that preserve little expressions and milestones you never want to forget.</p></div><a class="collection-more" href="baby-shoot.html">VIEW MORE <span>→</span></a></div>
         <div class="collection-grid">
-          <a class="collection-tile baby-slot-one" href="baby-shoot.html"><img class="tile-photo" src="assets/portfolio/baby-shoot/baby-01.jpg" alt="Baby and newborn photography 01" loading="lazy" data-asset-fallback><span class="tile-index">01</span><span class="tile-label">Little Moments</span></a>
-          <a class="collection-tile baby-slot-two" href="baby-shoot.html"><img class="tile-photo" src="assets/portfolio/baby-shoot/baby-02.jpg" alt="Baby and newborn photography 02" loading="lazy" data-asset-fallback><span class="tile-index">02</span><span class="tile-label">Baby Portraits</span></a>
-          <a class="collection-tile baby-slot-three" href="baby-shoot.html"><img class="tile-photo" src="assets/portfolio/baby-shoot/baby-03.jpg" alt="Baby and newborn photography 03" loading="lazy" data-asset-fallback><span class="tile-index">03</span><span class="tile-label">Milestone Stories</span></a>
-          <a class="collection-tile baby-slot-four" href="baby-shoot.html"><img class="tile-photo" src="assets/portfolio/baby-shoot/baby-04.jpg" alt="Baby and newborn photography 04" loading="lazy" data-asset-fallback><span class="tile-index">04</span><span class="tile-label">Family &amp; Baby</span></a>
+          <a class="collection-tile baby-slot-one" href="baby-shoot.html"><img class="tile-photo" src="assets/portfolio/baby-shoot/baby-01.jpg" alt="Baby and newborn photography 01" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">01</span><span class="tile-label">Little Moments</span></a>
+          <a class="collection-tile baby-slot-two" href="baby-shoot.html"><img class="tile-photo" src="assets/portfolio/baby-shoot/baby-02.jpg" alt="Baby and newborn photography 02" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">02</span><span class="tile-label">Baby Portraits</span></a>
+          <a class="collection-tile baby-slot-three" href="baby-shoot.html"><img class="tile-photo" src="assets/portfolio/baby-shoot/baby-03.jpg" alt="Baby and newborn photography 03" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">03</span><span class="tile-label">Milestone Stories</span></a>
+          <a class="collection-tile baby-slot-four" href="baby-shoot.html"><img class="tile-photo" src="assets/portfolio/baby-shoot/baby-04.jpg" alt="Baby and newborn photography 04" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">04</span><span class="tile-label">Family &amp; Baby</span></a>
         </div>
       </section>
       <section class="collection-row section-pad" id="maternity-shoot">
         <div class="collection-heading"><div><p class="eyebrow">05 · A BEAUTIFUL WAIT</p><h2>Maternity <em>Photography</em></h2><p>Elegant, heartfelt portraits celebrating motherhood, connection and a beautiful new beginning.</p></div><a class="collection-more" href="maternity-shoot.html">VIEW MORE <span>→</span></a></div>
         <div class="collection-grid">
-          <a class="collection-tile maternity-slot-one" href="maternity-shoot.html"><img class="tile-photo" src="assets/portfolio/maternity-shoot/maternity-01.jpg" alt="Maternity and motherhood photography 01" loading="lazy" data-asset-fallback><span class="tile-index">01</span><span class="tile-label">Motherhood</span></a>
-          <a class="collection-tile maternity-slot-two" href="maternity-shoot.html"><img class="tile-photo" src="assets/portfolio/maternity-shoot/maternity-02.jpg" alt="Maternity and motherhood photography 02" loading="lazy" data-asset-fallback><span class="tile-index">02</span><span class="tile-label">Couple &amp; Bump</span></a>
-          <a class="collection-tile maternity-slot-three" href="maternity-shoot.html"><img class="tile-photo" src="assets/portfolio/maternity-shoot/maternity-03.jpg" alt="Maternity and motherhood photography 03" loading="lazy" data-asset-fallback><span class="tile-index">03</span><span class="tile-label">Maternity Portraits</span></a>
-          <a class="collection-tile maternity-slot-four" href="maternity-shoot.html"><img class="tile-photo" src="assets/portfolio/maternity-shoot/maternity-04.jpg" alt="Maternity and motherhood photography 04" loading="lazy" data-asset-fallback><span class="tile-index">04</span><span class="tile-label">Family Beginnings</span></a>
+          <a class="collection-tile maternity-slot-one" href="maternity-shoot.html"><img class="tile-photo" src="assets/portfolio/maternity-shoot/maternity-01.jpg" alt="Maternity and motherhood photography 01" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">01</span><span class="tile-label">Motherhood</span></a>
+          <a class="collection-tile maternity-slot-two" href="maternity-shoot.html"><img class="tile-photo" src="assets/portfolio/maternity-shoot/maternity-02.jpg" alt="Maternity and motherhood photography 02" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">02</span><span class="tile-label">Couple &amp; Bump</span></a>
+          <a class="collection-tile maternity-slot-three" href="maternity-shoot.html"><img class="tile-photo" src="assets/portfolio/maternity-shoot/maternity-03.jpg" alt="Maternity and motherhood photography 03" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">03</span><span class="tile-label">Maternity Portraits</span></a>
+          <a class="collection-tile maternity-slot-four" href="maternity-shoot.html"><img class="tile-photo" src="assets/portfolio/maternity-shoot/maternity-04.jpg" alt="Maternity and motherhood photography 04" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">04</span><span class="tile-label">Family Beginnings</span></a>
         </div>
       </section>
       <section class="collection-row section-pad" id="housewarming-grahapravesam">
         <div class="collection-heading"><div><p class="eyebrow">06 · NEW BEGINNINGS</p><h2>Housewarming &amp; <em>Grahapravesam</em></h2><p>Sacred beginnings, pooja rituals and family blessings as you step into a new home.</p></div><a class="collection-more" href="housewarming-grahapravesam.html">VIEW MORE <span>→</span></a></div>
         <div class="collection-grid">
-          <a class="collection-tile housewarming-slot-one" href="housewarming-grahapravesam.html"><img class="tile-photo" src="assets/portfolio/housewarming-grahapravesam/housewarming-01.jpg" alt="Housewarming and Grahapravesam celebration 01" loading="lazy" data-asset-fallback><span class="tile-index">01</span><span class="tile-label">Grahapravesam</span></a>
-          <a class="collection-tile housewarming-slot-two" href="housewarming-grahapravesam.html"><img class="tile-photo" src="assets/portfolio/housewarming-grahapravesam/housewarming-02.jpg" alt="Housewarming pooja and rituals 02" loading="lazy" data-asset-fallback><span class="tile-index">02</span><span class="tile-label">Pooja Moments</span></a>
-          <a class="collection-tile housewarming-slot-three" href="housewarming-grahapravesam.html"><img class="tile-photo" src="assets/portfolio/housewarming-grahapravesam/housewarming-03.jpg" alt="Family blessings at a new home 03" loading="lazy" data-asset-fallback><span class="tile-index">03</span><span class="tile-label">Family Blessings</span></a>
-          <a class="collection-tile housewarming-slot-four" href="housewarming-grahapravesam.html"><img class="tile-photo" src="assets/portfolio/housewarming-grahapravesam/housewarming-04.jpg" alt="New home celebration and family story 04" loading="lazy" data-asset-fallback><span class="tile-index">04</span><span class="tile-label">New Home Stories</span></a>
+          <a class="collection-tile housewarming-slot-one" href="housewarming-grahapravesam.html"><img class="tile-photo" src="assets/portfolio/housewarming-grahapravesam/housewarming-01.jpg" alt="Housewarming and Grahapravesam celebration 01" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">01</span><span class="tile-label">Grahapravesam</span></a>
+          <a class="collection-tile housewarming-slot-two" href="housewarming-grahapravesam.html"><img class="tile-photo" src="assets/portfolio/housewarming-grahapravesam/housewarming-02.jpg" alt="Housewarming pooja and rituals 02" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">02</span><span class="tile-label">Pooja Moments</span></a>
+          <a class="collection-tile housewarming-slot-three" href="housewarming-grahapravesam.html"><img class="tile-photo" src="assets/portfolio/housewarming-grahapravesam/housewarming-03.jpg" alt="Family blessings at a new home 03" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">03</span><span class="tile-label">Family Blessings</span></a>
+          <a class="collection-tile housewarming-slot-four" href="housewarming-grahapravesam.html"><img class="tile-photo" src="assets/portfolio/housewarming-grahapravesam/housewarming-04.jpg" alt="New home celebration and family story 04" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">04</span><span class="tile-label">New Home Stories</span></a>
         </div>
       </section>
       <section class="collection-row section-pad" id="puberty-shoot">
         <div class="collection-heading"><div><p class="eyebrow">07 · A NEW CHAPTER</p><h2>Puberty <em>Photography</em></h2><p>Traditional coming-of-age ceremonies, meaningful family blessings and joyful moments that mark a beautiful new chapter.</p></div><a class="collection-more" href="puberty-shoot.html">VIEW MORE <span>→</span></a></div>
         <div class="collection-grid">
-          <a class="collection-tile puberty-slot-one" href="puberty-shoot.html"><img class="tile-photo" src="assets/portfolio/puberty-shoot/puberty-01.jpg" alt="Puberty ceremony photography 01" loading="lazy" data-asset-fallback><span class="tile-index">01</span><span class="tile-label">Ceremony Highlights</span></a>
-          <a class="collection-tile puberty-slot-two" href="puberty-shoot.html"><img class="tile-photo" src="assets/portfolio/puberty-shoot/puberty-02.jpg" alt="Puberty ceremony photography 02" loading="lazy" data-asset-fallback><span class="tile-index">02</span><span class="tile-label">Traditional Portraits</span></a>
-          <a class="collection-tile puberty-slot-three" href="puberty-shoot.html"><img class="tile-photo" src="assets/portfolio/puberty-shoot/puberty-03.jpg" alt="Puberty ceremony photography 03" loading="lazy" data-asset-fallback><span class="tile-index">03</span><span class="tile-label">Family Blessings</span></a>
-          <a class="collection-tile puberty-slot-four" href="puberty-shoot.html"><img class="tile-photo" src="assets/portfolio/puberty-shoot/puberty-04.jpg" alt="Puberty ceremony photography 04" loading="lazy" data-asset-fallback><span class="tile-index">04</span><span class="tile-label">Celebration Moments</span></a>
+          <a class="collection-tile puberty-slot-one" href="puberty-shoot.html"><img class="tile-photo" src="assets/portfolio/puberty-shoot/puberty-01.jpg" alt="Puberty ceremony photography 01" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">01</span><span class="tile-label">Ceremony Highlights</span></a>
+          <a class="collection-tile puberty-slot-two" href="puberty-shoot.html"><img class="tile-photo" src="assets/portfolio/puberty-shoot/puberty-02.jpg" alt="Puberty ceremony photography 02" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">02</span><span class="tile-label">Traditional Portraits</span></a>
+          <a class="collection-tile puberty-slot-three" href="puberty-shoot.html"><img class="tile-photo" src="assets/portfolio/puberty-shoot/puberty-03.jpg" alt="Puberty ceremony photography 03" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">03</span><span class="tile-label">Family Blessings</span></a>
+          <a class="collection-tile puberty-slot-four" href="puberty-shoot.html"><img class="tile-photo" src="assets/portfolio/puberty-shoot/puberty-04.jpg" alt="Puberty ceremony photography 04" loading="lazy" data-asset-fallback decoding="async"><span class="tile-index">04</span><span class="tile-label">Celebration Moments</span></a>
         </div>
       </section>
     </div>
@@ -163,7 +184,7 @@
       <div class="cinematic-grid home-cinematic-grid">
         <article class="cinematic-video-card">
           <div class="cinematic-video-frame cinematic-youtube-frame" aria-label="Play A Day to Remember wedding film" data-youtube-id="NiDN3NzhPak" data-video-title="A Day to Remember" role="button" tabindex="0">
-            <img class="cinematic-video-thumbnail" src="https://img.youtube.com/vi/NiDN3NzhPak/hqdefault.jpg" alt="A Day to Remember — Grace Photography wedding film thumbnail">
+            <img class="cinematic-video-thumbnail" src="https://img.youtube.com/vi/NiDN3NzhPak/hqdefault.jpg" alt="A Day to Remember — Grace Photography wedding film thumbnail" decoding="async">
             <span class="cinematic-frame-label">FILM 01 <i>·</i> WEDDING STORIES</span>
             <span class="cinematic-play-mark" aria-hidden="true">▶</span>
           </div>
@@ -171,7 +192,7 @@
         </article>
         <article class="cinematic-video-card">
           <div class="cinematic-video-frame cinematic-youtube-frame" aria-label="Play Moments in Motion celebration film" data-youtube-id="FPJsev2NLVk" data-video-title="Moments in Motion" role="button" tabindex="0">
-            <img class="cinematic-video-thumbnail" src="https://img.youtube.com/vi/FPJsev2NLVk/hqdefault.jpg" alt="Moments in Motion — Grace Photography celebration film thumbnail">
+            <img class="cinematic-video-thumbnail" src="https://img.youtube.com/vi/FPJsev2NLVk/hqdefault.jpg" alt="Moments in Motion — Grace Photography celebration film thumbnail" decoding="async">
             <span class="cinematic-frame-label">FILM 02 <i>·</i> CELEBRATION FILM</span>
             <span class="cinematic-play-mark" aria-hidden="true">▶</span>
           </div>
@@ -190,27 +211,27 @@
       </div>
       <div class="featured-gallery-grid">
         <a class="featured-gallery-card gallery-card-wedding" href="wedding-reception.html" aria-label="Explore wedding stories">
-          <img src="assets/wedding-feature.png" alt="Grace Photography wedding celebration">
+          <img src="assets/wedding-feature.png" alt="Grace Photography wedding celebration" decoding="async">
           <span class="gallery-card-index">01</span><span class="gallery-card-title">Wedding Stories</span>
         </a>
         <a class="featured-gallery-card gallery-card-couple" href="pre-post-wedding.html" aria-label="Explore couple portraits">
-          <img class="gallery-photo" src="assets/gallery/gallery-02-couple.jpg" alt="Grace Photography couple portrait" loading="lazy" data-asset-fallback>
+          <img class="gallery-photo" src="assets/gallery/gallery-02-couple.jpg" alt="Grace Photography couple portrait" loading="lazy" data-asset-fallback decoding="async">
           <span class="gallery-card-index">02</span><span class="gallery-card-title">Couple Portraits</span>
         </a>
         <a class="featured-gallery-card gallery-card-bridal" href="wedding-reception.html" aria-label="Explore bridal portraits">
-          <img class="gallery-photo" src="assets/gallery/gallery-03-bridal.jpg" alt="Grace Photography bridal portrait" loading="lazy" data-asset-fallback>
+          <img class="gallery-photo" src="assets/gallery/gallery-03-bridal.jpg" alt="Grace Photography bridal portrait" loading="lazy" data-asset-fallback decoding="async">
           <span class="gallery-card-index">03</span><span class="gallery-card-title">Bridal Details</span>
         </a>
         <a class="featured-gallery-card gallery-card-baby" href="baby-shoot.html" aria-label="Explore baby photography">
-          <img class="gallery-photo" src="assets/gallery/gallery-04-baby.jpg" alt="Grace Photography baby portrait" loading="lazy" data-asset-fallback>
+          <img class="gallery-photo" src="assets/gallery/gallery-04-baby.jpg" alt="Grace Photography baby portrait" loading="lazy" data-asset-fallback decoding="async">
           <span class="gallery-card-index">04</span><span class="gallery-card-title">Little Moments</span>
         </a>
         <a class="featured-gallery-card gallery-card-maternity" href="maternity-shoot.html" aria-label="Explore maternity photography">
-          <img class="gallery-photo" src="assets/gallery/gallery-05-maternity.jpg" alt="Grace Photography maternity portrait" loading="lazy" data-asset-fallback>
+          <img class="gallery-photo" src="assets/gallery/gallery-05-maternity.jpg" alt="Grace Photography maternity portrait" loading="lazy" data-asset-fallback decoding="async">
           <span class="gallery-card-index">05</span><span class="gallery-card-title">Motherhood</span>
         </a>
         <a class="featured-gallery-card gallery-card-celebration" href="wedding-reception.html" aria-label="Explore family celebrations">
-          <img class="gallery-photo" src="assets/gallery/gallery-06-family.jpg" alt="Grace Photography family celebration" loading="lazy" data-asset-fallback>
+          <img class="gallery-photo" src="assets/gallery/gallery-06-family.jpg" alt="Grace Photography family celebration" loading="lazy" data-asset-fallback decoding="async">
           <span class="gallery-card-index">06</span><span class="gallery-card-title">Family Celebrations</span>
         </a>
       </div>
@@ -227,7 +248,7 @@
     </section>
 
     <section class="about" id="about">
-      <div class="about-image"><img src="assets/wedding-feature.png" alt="Grace Photography wedding coverage"><span class="image-stamp">GRACE<br><i>PHOTOGRAPHY</i></span></div>
+      <div class="about-image"><img src="assets/wedding-feature.png" alt="Grace Photography wedding coverage" decoding="async"><span class="image-stamp">GRACE<br><i>PHOTOGRAPHY</i></span></div>
       <div class="about-copy"><p class="eyebrow">THE PEOPLE BEHIND THE CAMERA</p><h2>We don't just take pictures.<br><em>We keep your memories.</em></h2><div class="gold-rule"></div><p>Every celebration has its own rhythm. Our approach is to understand yours, be present for the important details and create photographs that feel as special years from now as they do today.</p><p>From intimate family moments to grand wedding celebrations, our team is committed to friendly service, thoughtful planning and beautiful output.</p><a class="gold-button dark-button" href="#contact">Let's Talk About Your Day <b>↗</b></a></div>
     </section>
 
@@ -288,9 +309,9 @@
           <div class="contact-ornament">— ✦ —</div>
           <p>Have a special moment coming up? We would love to be a part of it.</p>
           <div class="contact-details">
-            <a class="contact-whatsapp" href="https://wa.me/919841484476" target="_blank" rel="noopener">◉ Chat on WhatsApp</a>
+            <a class="contact-whatsapp" href="https://wa.me/919841484476" target="_blank" rel="noopener noreferrer">◉ Chat on WhatsApp</a>
             <a href="tel:+919841484476"><span>CALL US</span>+91 98414 84476</a>
-            <a href="https://www.google.com/maps/search/?api=1&query=76%2C+Ellaiamman+Koil+St%2C+Shastri+Nagar%2C+Adyar%2C+Chennai+600020" target="_blank" rel="noopener"><span>STUDIO LOCATION</span>76, Ellaiamman Koil St, Shastri Nagar,<br>Adyar, Chennai – 600020</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=76%2C+Ellaiamman+Koil+St%2C+Shastri+Nagar%2C+Adyar%2C+Chennai+600020" target="_blank" rel="noopener noreferrer"><span>STUDIO LOCATION</span>76, Ellaiamman Koil St, Shastri Nagar,<br>Adyar, Chennai – 600020</a>
           </div>
         </div>
         <form class="enquiry-form" id="enquiryForm">
@@ -305,11 +326,11 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-top"><a class="footer-brand" href="#home"><img src="assets/grace-photography-logo.png" alt="Grace Photography logo"></a><p>Preserving your most beautiful<br><em>moments, one frame at a time.</em></p><div class="footer-social"><a href="https://www.instagram.com/gracephotography_chennai?bqrl=MTZpMm96ano0eTZ5cg==" target="_blank" rel="noopener"><img src="assets/instagram-icon.png" alt="Instagram">Instagram</a><a href="https://wa.me/919841484476" target="_blank" rel="noopener"><img src="assets/whatsapp-icon.png" alt="WhatsApp">WhatsApp</a></div></div>
+    <div class="footer-top"><a class="footer-brand" href="#home"><img src="assets/grace-photography-logo.png" alt="Grace Photography logo" decoding="async" fetchpriority="high"></a><p>Preserving your most beautiful<br><em>moments, one frame at a time.</em></p><div class="footer-social"><a href="https://www.instagram.com/gracephotography_chennai?bqrl=MTZpMm96ano0eTZ5cg==" target="_blank" rel="noopener noreferrer"><img src="assets/instagram-icon.png" alt="Instagram" decoding="async">Instagram</a><a href="https://wa.me/919841484476" target="_blank" rel="noopener noreferrer"><img src="assets/whatsapp-icon.png" alt="WhatsApp" decoding="async">WhatsApp</a></div></div>
     <div class="footer-bottom"><span>© <span id="year"></span> Grace Photography. All rights reserved.</span><span>கிரேஸ் போட்டோகிராபி · Adyar, Chennai</span><a href="#home">Back to top ↑</a></div>
   </footer>
 
-  <div class="floating-socials"><a href="https://www.instagram.com/gracephotography_chennai?bqrl=MTZpMm96ano0eTZ5cg==" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/instagram-icon.png" alt=""></a><a href="https://wa.me/919841484476" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/whatsapp-icon.png" alt=""></a></div>
+  <div class="floating-socials"><a href="https://www.instagram.com/gracephotography_chennai?bqrl=MTZpMm96ano0eTZ5cg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/instagram-icon.png" alt="" decoding="async"></a><a href="https://wa.me/919841484476" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="assets/whatsapp-icon.png" alt="" decoding="async"></a></div>
   <div class="youtube-video-modal" id="youtubeVideoModal" aria-hidden="true">
     <div class="youtube-video-modal-backdrop" data-video-close></div>
     <div class="youtube-video-modal-dialog" role="dialog" aria-modal="true" aria-label="Cinematic video player">
@@ -317,6 +338,6 @@
       <div class="youtube-video-modal-frame" id="youtubeVideoModalFrame"></div>
     </div>
   </div>
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
