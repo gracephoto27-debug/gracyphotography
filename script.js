@@ -2,21 +2,75 @@ const header=document.getElementById('header');
 const menuToggle=document.getElementById('menuToggle');
 const mainNav=document.getElementById('mainNav');
 
-if(header){window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>35));}
+if(header){
+  let scrollTick=false;
+  window.addEventListener('scroll',()=>{
+    if(scrollTick)return;
+    scrollTick=true;
+    window.requestAnimationFrame(()=>{
+      header.classList.toggle('scrolled',window.scrollY>35);
+      scrollTick=false;
+    });
+  },{passive:true});
+}
 if(menuToggle&&mainNav){
-  menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
-  mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}));
+  const closeMenu=()=>{
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded','false');
+  };
+  menuToggle.addEventListener('click',()=>{
+    const open=mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',String(open));
+  });
+  mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&mainNav.classList.contains('open')){
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
 }
 
 const slides=[...document.querySelectorAll('.hero-slide')];
 const dots=[...document.querySelectorAll('.dot')];
 if(slides.length&&dots.length){
-  let current=0,auto;
-  function showSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));}
-  function restartAuto(){clearInterval(auto);auto=setInterval(()=>showSlide(current+1),6500);}
-  document.querySelector('.hero-arrow.prev')?.addEventListener('click',()=>{showSlide(current-1);restartAuto();});
-  document.querySelector('.hero-arrow.next')?.addEventListener('click',()=>{showSlide(current+1);restartAuto();});
-  dots.forEach((d,i)=>d.addEventListener('click',()=>{showSlide(i);restartAuto();}));
+  let current=Math.max(0,slides.findIndex(s=>s.classList.contains('active')));
+  let auto=null;
+  const hero=document.querySelector('.hero');
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showSlide(n){
+    current=(n+slides.length)%slides.length;
+    slides.forEach((slide,index)=>slide.classList.toggle('active',index===current));
+    dots.forEach((dot,index)=>{
+      dot.classList.toggle('active',index===current);
+      dot.setAttribute('aria-current',index===current?'true':'false');
+    });
+  }
+  function stopAuto(){
+    if(auto!==null){window.clearInterval(auto);auto=null;}
+  }
+  function startAuto(){
+    stopAuto();
+    if(reduceMotion||document.hidden)return;
+    auto=window.setInterval(()=>showSlide(current+1),6500);
+  }
+  function restartAuto(){startAuto();}
+  document.querySelector('.hero-arrow.prev')?.addEventListener('click',()=>{
+    showSlide(current-1);restartAuto();
+  });
+  document.querySelector('.hero-arrow.next')?.addEventListener('click',()=>{
+    showSlide(current+1);restartAuto();
+  });
+  dots.forEach((dot,index)=>dot.addEventListener('click',()=>{
+    showSlide(index);restartAuto();
+  }));
+  hero?.addEventListener('mouseenter',stopAuto);
+  hero?.addEventListener('mouseleave',startAuto);
+  hero?.addEventListener('focusin',stopAuto);
+  hero?.addEventListener('focusout',startAuto);
+  document.addEventListener('visibilitychange',()=>document.hidden?stopAuto():startAuto());
+  showSlide(current);
+  startAuto();
 }
 const year=document.getElementById('year');
 if(year)year.textContent=new Date().getFullYear();
@@ -63,16 +117,19 @@ document.querySelectorAll('.cinematic-video-frame[data-video-src]').forEach(fram
 // YouTube cinematic films: open in an on-page modal and stop playback when closed.
 const youtubeModal=document.getElementById('youtubeVideoModal');
 const youtubeModalFrame=document.getElementById('youtubeVideoModalFrame');
+let lastVideoFocus=null;
 const closeYouTubeModal=()=>{
   if(!youtubeModal||!youtubeModalFrame)return;
   youtubeModal.classList.remove('is-open');
   youtubeModal.setAttribute('aria-hidden','true');
   youtubeModalFrame.replaceChildren();
   document.body.classList.remove('video-modal-open');
+  if(lastVideoFocus&&typeof lastVideoFocus.focus==='function')lastVideoFocus.focus({preventScroll:true});
 };
 const openYouTubeModal=frame=>{
   const videoId=frame.dataset.youtubeId;
   if(!videoId||!youtubeModal||!youtubeModalFrame)return;
+  lastVideoFocus=frame;
   const player=document.createElement('iframe');
   player.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&rel=0&modestbranding=1';
   player.title=frame.dataset.videoTitle||'Grace Photography cinematic video';
@@ -95,7 +152,15 @@ document.querySelectorAll('.cinematic-video-frame[data-youtube-id]').forEach(fra
 if(youtubeModal){
   youtubeModal.querySelectorAll('[data-video-close]').forEach(control=>control.addEventListener('click',closeYouTubeModal));
   document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&youtubeModal.classList.contains('is-open'))closeYouTubeModal();
+    if(!youtubeModal.classList.contains('is-open'))return;
+    if(event.key==='Escape'){closeYouTubeModal();return;}
+    if(event.key==='Tab'){
+      const closeButton=youtubeModal.querySelector('.youtube-video-modal-close');
+      if(event.shiftKey&&document.activeElement===closeButton){
+        event.preventDefault();
+        closeButton.focus();
+      }
+    }
   });
 }
 
@@ -197,6 +262,12 @@ if(youtubeModal){
     if(event.key==='Escape') closeViewer();
     if(event.key==='ArrowLeft') showPhoto(activeIndex-1);
     if(event.key==='ArrowRight') showPhoto(activeIndex+1);
+    if(event.key==='Tab'){
+      const focusable=[closeButton,previousButton,nextButton].filter(button=>!button.disabled);
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+    }
   });
   viewer.addEventListener('touchstart',event=>{
     if(!viewer.classList.contains('is-open')) return;
