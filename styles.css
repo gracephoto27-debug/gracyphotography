@@ -2492,3 +2492,16 @@ img,video { max-width:100%; }
     background-position:25% 40% !important;
   }
 }
+
+
+/* Homepage hero: remove decorative circular outline effects from image slides.
+   This affects desktop and mobile only; photo backgrounds, copy and controls stay intact. */
+.hero-slide.slide-two::before,
+.hero-slide.slide-two::after,
+.hero-slide.slide-three::before,
+.hero-slide.slide-three::after {
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
