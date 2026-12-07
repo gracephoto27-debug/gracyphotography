@@ -39,25 +39,25 @@
       <div class="cinematic-page-heading">
         <div>
           <h2>More Cinematic Videos</h2>
-          <p>Explore more film spaces from the Grace Photography collection. The video frames are ready for your clips.</p>
+          <p>Watch more Grace Photography films, from wedding highlights to unforgettable reception moments.</p>
         </div>
       </div>
       <div class="cinematic-library-grid">
         <article class="cinematic-video-card">
-          <div class="cinematic-video-frame cinematic-art-one" aria-label="Cinematic video three" data-video-src="assets/cinematic-videos/film-03.mp4" data-video-poster="assets/cinematic-videos/posters/film-03.jpg" role="button" tabindex="0"><span class="cinematic-frame-label">FILM 03 · WEDDING HIGHLIGHT</span><span class="cinematic-play-mark" aria-hidden="true">▶</span><span class="cinematic-add-note">VIDEO SLOT · ADD CLIP</span></div>
+          <div class="cinematic-video-frame cinematic-youtube-frame" aria-label="Play The Celebration wedding highlight" data-youtube-id="9mJ0Jz4MrpQ" data-video-title="The Celebration — Grace Photography Wedding Highlight" role="button" tabindex="0">
+            <img class="cinematic-video-thumbnail" src="https://img.youtube.com/vi/9mJ0Jz4MrpQ/hqdefault.jpg" alt="The Celebration — Grace Photography wedding highlight video thumbnail" loading="lazy">
+            <span class="cinematic-frame-label">FILM 03 <i>·</i> WEDDING HIGHLIGHT</span>
+            <span class="cinematic-play-mark" aria-hidden="true">▶</span>
+          </div>
           <div class="cinematic-video-caption"><span>03 / WEDDING HIGHLIGHT</span><b>The Celebration</b></div>
         </article>
         <article class="cinematic-video-card">
-          <div class="cinematic-video-frame cinematic-art-two" aria-label="Cinematic video four" data-video-src="assets/cinematic-videos/film-04.mp4" data-video-poster="assets/cinematic-videos/posters/film-04.jpg" role="button" tabindex="0"><span class="cinematic-frame-label">FILM 04 · RECEPTION FILM</span><span class="cinematic-play-mark" aria-hidden="true">▶</span><span class="cinematic-add-note">VIDEO SLOT · ADD CLIP</span></div>
+          <div class="cinematic-video-frame cinematic-youtube-frame" aria-label="Play An Evening to Remember reception film" data-youtube-id="Jgu2F5GfggM" data-video-title="An Evening to Remember — Grace Photography Reception Film" role="button" tabindex="0">
+            <img class="cinematic-video-thumbnail" src="https://img.youtube.com/vi/Jgu2F5GfggM/hqdefault.jpg" alt="An Evening to Remember — Grace Photography reception film thumbnail" loading="lazy">
+            <span class="cinematic-frame-label">FILM 04 <i>·</i> RECEPTION FILM</span>
+            <span class="cinematic-play-mark" aria-hidden="true">▶</span>
+          </div>
           <div class="cinematic-video-caption"><span>04 / RECEPTION FILM</span><b>An Evening to Remember</b></div>
-        </article>
-        <article class="cinematic-video-card">
-          <div class="cinematic-video-frame cinematic-art-two" aria-label="Cinematic video five" data-video-src="assets/cinematic-videos/film-05.mp4" data-video-poster="assets/cinematic-videos/posters/film-05.jpg" role="button" tabindex="0"><span class="cinematic-frame-label">FILM 05 · COUPLE STORY</span><span class="cinematic-play-mark" aria-hidden="true">▶</span><span class="cinematic-add-note">VIDEO SLOT · ADD CLIP</span></div>
-          <div class="cinematic-video-caption"><span>05 / COUPLE STORY</span><b>Two Hearts, One Story</b></div>
-        </article>
-        <article class="cinematic-video-card">
-          <div class="cinematic-video-frame cinematic-art-one" aria-label="Cinematic video six" data-video-src="assets/cinematic-videos/film-06.mp4" data-video-poster="assets/cinematic-videos/posters/film-06.jpg" role="button" tabindex="0"><span class="cinematic-frame-label">FILM 06 · FAMILY MOMENTS</span><span class="cinematic-play-mark" aria-hidden="true">▶</span><span class="cinematic-add-note">VIDEO SLOT · ADD CLIP</span></div>
-          <div class="cinematic-video-caption"><span>06 / FAMILY MOMENTS</span><b>Moments with Loved Ones</b></div>
         </article>
       </div>
       <a class="cinematic-back-link" href="index.html#cinematic-stories">← BACK TO HOME CINEMATIC STORIES</a>
@@ -78,6 +78,13 @@
   <div class="floating-socials">
     <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/instagram-icon.png" alt=""></a>
     <a href="https://wa.me/919841484476" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/whatsapp-icon.png" alt=""></a>
+  </div>
+  <div class="youtube-video-modal" id="youtubeVideoModal" aria-hidden="true">
+    <div class="youtube-video-modal-backdrop" data-video-close></div>
+    <div class="youtube-video-modal-dialog" role="dialog" aria-modal="true" aria-label="Cinematic video player">
+      <button class="youtube-video-modal-close" type="button" aria-label="Close video" data-video-close>×</button>
+      <div class="youtube-video-modal-frame" id="youtubeVideoModalFrame"></div>
+    </div>
   </div>
   <script src="script.js"></script>
 </body>
