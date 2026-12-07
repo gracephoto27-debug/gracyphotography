@@ -1,0 +1,17 @@
+{
+  "name": "Grace Photography",
+  "short_name": "Grace Photo",
+  "description": "Wedding, family and celebration photography in Adyar, Chennai.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff3e0",
+  "theme_color": "#5A2F16",
+  "icons": [
+    {
+      "src": "/assets/grace-photography-logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
