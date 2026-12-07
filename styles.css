@@ -2483,3 +2483,12 @@ img,video { max-width:100%; }
     bottom:16px !important;
   }
 }
+
+
+/* Mobile-only framing correction for the third homepage hero slide.
+   Keep slides one and two, and all desktop framing, unchanged. */
+@media (max-width:650px) {
+  body .hero-slide[style*="hero-slide-03.jpg"] {
+    background-position:25% 40% !important;
+  }
+}
