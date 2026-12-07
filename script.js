@@ -155,10 +155,16 @@ if(youtubeModal){
     if(!youtubeModal.classList.contains('is-open'))return;
     if(event.key==='Escape'){closeYouTubeModal();return;}
     if(event.key==='Tab'){
-      const closeButton=youtubeModal.querySelector('.youtube-video-modal-close');
-      if(event.shiftKey&&document.activeElement===closeButton){
+      const focusable=[...youtubeModal.querySelectorAll('button:not([disabled]),iframe,[href],[tabindex]:not([tabindex="-1"])')]
+        .filter(element=>element.getAttribute('aria-hidden')!=='true');
+      if(!focusable.length)return;
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first){
         event.preventDefault();
-        closeButton.focus();
+        last.focus();
+      }else if(!event.shiftKey&&document.activeElement===last){
+        event.preventDefault();
+        first.focus();
       }
     }
   });
