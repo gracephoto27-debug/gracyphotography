@@ -1434,3 +1434,16 @@ body.golden-hour-page.cinematic-page .cinematic-page-hero h1 em {
 body.golden-hour-page.cinematic-page .cinematic-page-hero p:not(.eyebrow) {
   color:rgba(255,243,224,.82) !important;
 }
+
+ 
+/* Puberty Photography collection — Golden Hour upload placeholders */
+.puberty-slot-one:before,.puberty-page-slot-1:before{background:radial-gradient(ellipse at 52% 24%,#f3d8a7,transparent 36%),linear-gradient(140deg,#a97849,#68452c 56%,#24170f)}
+.puberty-slot-two:before,.puberty-page-slot-2:before{background:radial-gradient(ellipse at 39% 28%,#efd2a0,transparent 35%),linear-gradient(135deg,#71523b,#bd925b 54%,#2c1b10)}
+.puberty-slot-three:before,.puberty-page-slot-3:before{background:radial-gradient(ellipse at 65% 26%,#f2d9ad,transparent 35%),linear-gradient(140deg,#49392d,#966c45 56%,#21150e)}
+.puberty-slot-four:before,.puberty-page-slot-4:before{background:radial-gradient(ellipse at 34% 26%,#e8c38c,transparent 36%),linear-gradient(135deg,#aa794b,#61412a 58%,#20150e)}
+.puberty-page-slot-5:before{background:radial-gradient(ellipse at 55% 24%,#f1d6a5,transparent 35%),linear-gradient(140deg,#6c4a32,#b48755 55%,#26180f)}
+.puberty-page-slot-6:before{background:radial-gradient(ellipse at 42% 27%,#edd0a0,transparent 35%),linear-gradient(135deg,#97704d,#4b3322 59%,#1e140e)}
+.puberty-page-slot-7:before{background:radial-gradient(ellipse at 63% 24%,#f2d7a4,transparent 36%),linear-gradient(140deg,#74543a,#c19862 54%,#2a1a10)}
+.puberty-page-slot-8:before{background:radial-gradient(ellipse at 34% 28%,#e9c995,transparent 35%),linear-gradient(135deg,#57402d,#a8794c 58%,#21160e)}
+.puberty-page-slot-9:before{background:radial-gradient(ellipse at 55% 25%,#f0d5a4,transparent 36%),linear-gradient(140deg,#a77b50,#5c3d28 59%,#21150d)}
+.puberty-page-slot-10:before{background:radial-gradient(ellipse at 43% 27%,#f3dcae,transparent 36%),linear-gradient(135deg,#846044,#bd925d 52%,#291a10)}
