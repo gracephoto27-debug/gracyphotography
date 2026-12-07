@@ -2401,3 +2401,85 @@ img,video { max-width:100%; }
     scroll-behavior:auto !important;
   }
 }
+
+
+/* Mobile-only homepage hero crop and composition fix.
+   Desktop hero dimensions, image crops and text layout remain unchanged. */
+@media (max-width:650px) {
+  body .hero {
+    height:min(520px,82svh) !important;
+    min-height:420px !important;
+    max-height:520px !important;
+  }
+
+  body .hero-slide {
+    background-size:cover !important;
+    background-position:50% 40% !important;
+  }
+
+  /* Shift the first wedding frame slightly left so both people sit in view. */
+  body .hero-slide[style*="wedding-feature.png"] {
+    background-position:32% 40% !important;
+  }
+
+  /* Keep the headline together and place it below the faces. */
+  body .hero-content {
+    position:absolute !important;
+    top:auto !important;
+    right:0 !important;
+    bottom:66px !important;
+    left:0 !important;
+    width:calc(100% - 48px) !important;
+    max-width:430px !important;
+    margin:0 auto !important;
+    padding:0 4px !important;
+    text-align:center !important;
+  }
+
+  body .hero-title {
+    align-items:center !important;
+    width:100% !important;
+    white-space:normal !important;
+    line-height:.92 !important;
+  }
+
+  body .hero-script {
+    font-size:clamp(54px,13.5vw,68px) !important;
+    line-height:.88 !important;
+  }
+
+  body .hero-serif {
+    font-size:clamp(42px,10.8vw,55px) !important;
+    line-height:.94 !important;
+    letter-spacing:-1px !important;
+  }
+
+  body .hero-kicker {
+    margin:0 0 8px !important;
+    font-size:8px !important;
+    letter-spacing:3.4px !important;
+  }
+
+  body .hero-tagline {
+    margin:10px 0 14px !important;
+    font-size:7px !important;
+    letter-spacing:3px !important;
+  }
+
+  body .hero-portfolio-button {
+    min-width:148px !important;
+    min-height:42px !important;
+    padding:10px 14px !important;
+    font-size:9px !important;
+  }
+
+  body .hero-arrow {
+    top:48% !important;
+    bottom:auto !important;
+    transform:translateY(-50%) !important;
+  }
+
+  body .hero-dots {
+    bottom:16px !important;
+  }
+}
