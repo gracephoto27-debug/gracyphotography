@@ -19,6 +19,7 @@ Use this guide to upload photos and videos into the correct section. The website
 - [Baby Shoot](assets/portfolio/baby-shoot/) — 11 baby photos
 - [Maternity Shoot](assets/portfolio/maternity-shoot/) — six maternity photos
 - [Housewarming / Grahapravesam](assets/portfolio/housewarming-grahapravesam/) — six housewarming photos
+- [Puberty Photography](assets/portfolio/puberty-shoot/) — ten coming-of-age ceremony photos
 - [Cinematic Videos](assets/cinematic-videos/) — six MP4 videos
 - [Video Posters / Thumbnails](assets/cinematic-videos/posters/) — optional thumbnail image for each video
 
@@ -141,7 +142,22 @@ Upload:
 
 The first four appear in the homepage collection row. All six appear on `housewarming-grahapravesam.html`.
 
-## 9. Cinematic Videos — `assets/cinematic-videos/`
+## 9. Puberty Photography — `assets/portfolio/puberty-shoot/`
+Upload ten JPG photos using these exact filenames:
+- `puberty-01.jpg`
+- `puberty-02.jpg`
+- `puberty-03.jpg`
+- `puberty-04.jpg`
+- `puberty-05.jpg`
+- `puberty-06.jpg`
+- `puberty-07.jpg`
+- `puberty-08.jpg`
+- `puberty-09.jpg`
+- `puberty-10.jpg`
+
+The first four appear in the homepage Puberty Photography collection row. All ten appear on `puberty-shoot.html`.
+
+## 10. Cinematic Videos — `assets/cinematic-videos/`
 Upload MP4 files:
 - `film-01.mp4`
 - `film-02.mp4`
