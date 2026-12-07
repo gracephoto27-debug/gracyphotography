@@ -1762,3 +1762,258 @@ body.golden-hour-page.cinematic-page .cinematic-page-hero p:not(.eyebrow) {
   .tile-label { font-size:15px; }
   .service-card h3 { font-size:16px; }
 }
+
+
+/* Compact mobile-app presentation pass — desktop remains unchanged. */
+@media (max-width:650px) {
+  html { scroll-padding-top:72px; }
+  body { overflow-x:hidden; }
+  main, section, .site-footer { min-width:0; }
+
+  /* Reduce the feeling of a long desktop page on a phone. */
+  .section-pad,
+  .collection-row,
+  .cinematic-section,
+  .featured-gallery,
+  .services,
+  .experience,
+  .reviews,
+  .studio-location,
+  .contact {
+    padding-top:34px !important;
+    padding-bottom:36px !important;
+  }
+  .portfolio-intro {
+    padding:36px 18px 24px !important;
+  }
+  .portfolio-intro .eyebrow,
+  .center-heading .eyebrow,
+  .gallery-section-heading .eyebrow,
+  .cinematic-intro .eyebrow,
+  .collection-heading .eyebrow,
+  .section-heading .eyebrow {
+    font-size:7px;
+    letter-spacing:2px;
+    margin-bottom:8px;
+  }
+  .portfolio-intro h2,
+  .intro h2,
+  .section-heading h2,
+  .center-heading h2,
+  .gallery-section-heading h2,
+  .cinematic-intro h2 { font-size:31px !important; }
+  .gold-rule,
+  .portfolio-ornament,
+  .gallery-ornament,
+  .cinematic-ornament { margin:9px auto 12px; }
+  .portfolio-intro-copy,
+  .intro-copy,
+  .center-heading>p:last-child,
+  .gallery-section-heading>p:last-child,
+  .cinematic-intro>p:last-child { font-size:10px; line-height:1.5; }
+
+  /* Convert collection cards into a swipeable mobile shelf instead of a long stack. */
+  .collection-row { padding-left:5% !important; padding-right:5% !important; }
+  .collection-heading { margin-bottom:13px; gap:8px; }
+  .collection-heading h2 { font-size:25px !important; line-height:1.02; }
+  .collection-heading p:not(.eyebrow) { display:none !important; }
+  .collection-more { padding:8px 10px; font-size:7px; }
+  .collection-grid {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    gap:8px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden;
+    padding:0 0 5px;
+    margin-right:-5vw;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .collection-grid::-webkit-scrollbar { display:none; }
+  .collection-tile {
+    flex:0 0 61vw !important;
+    width:61vw !important;
+    min-width:205px;
+    max-width:255px;
+    height:132px !important;
+    min-height:132px !important;
+    max-height:132px !important;
+    scroll-snap-align:start;
+  }
+  .tile-label { font-size:16px !important; bottom:9px; left:10px; }
+  .tile-index { font-size:7px; top:8px; right:9px; }
+
+  /* Compress the main portfolio mosaic into short, touch-friendly cards. */
+  .portfolio-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:none !important;
+    grid-auto-rows:128px;
+    gap:7px !important;
+  }
+  .portfolio-grid .card-large,
+  .portfolio-grid .card-tall {
+    grid-column:auto !important;
+    grid-row:auto !important;
+  }
+  .portfolio-grid .card-overlay { padding:11px; }
+  .portfolio-grid .card-overlay b { font-size:17px; }
+  .portfolio-grid .card-overlay i { display:none; }
+
+  /* Video cards become a compact 2-up grid; video playback stays tap-to-play. */
+  .cinematic-intro { margin-bottom:20px !important; }
+  .cinematic-heading {
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between;
+    gap:8px !important;
+    margin-bottom:12px;
+  }
+  .cinematic-heading h3 { font-size:23px !important; }
+  .cinematic-heading p { display:none !important; }
+  .cinematic-view-more { padding:8px 9px; font-size:7px; white-space:nowrap; }
+  .cinematic-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  .cinematic-video-frame { aspect-ratio:16/10; }
+  .cinematic-frame-label {
+    top:7px; left:7px; right:5px;
+    font-size:6px; letter-spacing:1px;
+  }
+  .cinematic-play-mark { width:36px; height:36px; font-size:11px; }
+  .cinematic-video-caption { padding-top:7px; }
+  .cinematic-video-caption span { font-size:6px; letter-spacing:1px; }
+  .cinematic-video-caption b { font-size:15px !important; line-height:1.1; }
+  .cinematic-footnote { display:none !important; }
+
+  /* Compact gallery cards while preserving all six featured images. */
+  .gallery-section-heading { margin-bottom:16px !important; }
+  .featured-gallery-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:145px 118px 118px 118px !important;
+    gap:7px !important;
+  }
+  .gallery-card-wedding { grid-column:1 / span 2 !important; grid-row:1 !important; }
+  .gallery-card-couple { grid-column:1 !important; grid-row:2 !important; }
+  .gallery-card-bridal { grid-column:2 !important; grid-row:2 !important; }
+  .gallery-card-baby { grid-column:1 !important; grid-row:3 !important; }
+  .gallery-card-maternity { grid-column:2 !important; grid-row:3 !important; }
+  .gallery-card-celebration {
+    display:block !important;
+    grid-column:1 / span 2 !important;
+    grid-row:4 !important;
+    min-height:118px !important;
+  }
+  .gallery-card-title { font-size:16px !important; }
+
+  /* Smaller service and experience panels, closer to a native mobile interface. */
+  .service-grid,
+  .experience-grid { gap:7px !important; }
+  .service-card {
+    min-height:0 !important;
+    padding:15px 11px 13px !important;
+  }
+  .service-number { top:10px; right:10px; font-size:7px; }
+  .service-symbol { font-size:25px; margin-bottom:8px; }
+  .service-card h3 { font-size:16px !important; margin-bottom:5px; }
+  .service-card p { display:none !important; }
+  .service-card>a { font-size:7px; padding-bottom:3px; }
+  .experience-grid article { padding:13px 11px !important; }
+  .experience-grid article>span { font-size:18px; }
+  .experience-grid h3 { font-size:15px !important; margin:6px 0 0 !important; }
+
+  /* Shorten the About panel and make client feedback swipe horizontally. */
+  .about-image { min-height:205px !important; }
+  .about-copy { padding:22px 6% 27px !important; }
+  .about-copy h2 { font-size:30px !important; }
+  .about-copy>p:not(.eyebrow) { display:none !important; }
+  .about-copy .gold-button { margin-top:7px; padding:10px 13px; font-size:8px; }
+  .reviews .section-heading { margin-bottom:13px !important; }
+  .reviews .section-heading h2 { font-size:30px !important; }
+  .rating strong { font-size:32px; }
+  .rating span { font-size:9px; }
+  .review-grid {
+    display:flex !important;
+    gap:8px !important;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding-bottom:4px;
+  }
+  .review-grid::-webkit-scrollbar { display:none; }
+  .review-grid blockquote {
+    flex:0 0 82vw;
+    min-height:0 !important;
+    padding:15px !important;
+    scroll-snap-align:start;
+  }
+  .review-grid blockquote>p {
+    -webkit-line-clamp:2;
+    font-size:15px !important;
+    margin:8px 0;
+  }
+  .review-grid footer { padding-top:9px; }
+  .review-grid footer b { font-size:9px; }
+  .review-grid footer small { font-size:7px; }
+
+  /* Mobile map and enquiry form: smaller and fully visible controls. */
+  .location-copy { padding:18px 15px !important; }
+  .location-copy h2 { font-size:30px !important; }
+  .location-rating { font-size:9px; gap:8px; }
+  .location-map,
+  .location-map iframe { min-height:210px !important; height:210px !important; }
+  .contact { padding-left:5% !important; padding-right:5% !important; }
+  .contact h2 { font-size:33px !important; margin-bottom:12px; }
+  .contact-copy .eyebrow { margin-bottom:8px; }
+  .contact-details { gap:7px !important; margin-top:10px !important; }
+  .contact-details a { font-size:10px; line-height:1.45; }
+  .contact-details span { font-size:7px; margin-bottom:2px; }
+  .enquiry-form {
+    margin-top:0 !important;
+    padding:16px 13px !important;
+  }
+  .enquiry-form h3 { font-size:22px !important; margin-bottom:2px; }
+  .enquiry-form>p { display:none !important; }
+  .enquiry-form label {
+    font-size:7px !important;
+    letter-spacing:.7px;
+    margin-bottom:8px !important;
+  }
+  .enquiry-form input,
+  .enquiry-form select {
+    min-height:38px !important;
+    height:38px;
+    margin-top:4px !important;
+    padding:8px 9px !important;
+    font-size:10px !important;
+  }
+  .enquiry-form textarea {
+    min-height:58px !important;
+    height:58px;
+    margin-top:4px !important;
+    padding:8px 9px !important;
+    font-size:10px !important;
+  }
+  .form-row { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
+  .enquiry-form .form-submit {
+    min-height:42px !important;
+    padding:9px 10px !important;
+    font-size:10px !important;
+  }
+  .footer-top { padding:14px 0 !important; }
+  .footer-brand { width:102px !important; height:62px !important; }
+  .footer-social a { padding:6px 7px !important; font-size:7px !important; }
+  .footer-bottom { font-size:7px !important; padding:10px 0 !important; }
+  .floating-socials a { width:38px !important; height:38px !important; }
+}
+
+@media (max-width:380px) {
+  .collection-tile { flex-basis:68vw !important; width:68vw !important; }
+  .portfolio-grid { grid-auto-rows:116px; }
+  .cinematic-heading h3 { font-size:21px !important; }
+  .cinematic-video-caption b { font-size:13px !important; }
+  .service-card h3 { font-size:14px !important; }
+  .contact h2 { font-size:30px !important; }
+}
