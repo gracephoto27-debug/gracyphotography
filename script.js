@@ -170,11 +170,8 @@ if(youtubeModal){
   });
 }
 
-// Mobile-only image lightbox for portfolio galleries across all pages.
+// Responsive full-screen image viewer for portfolio and gallery photos on desktop and mobile.
 (()=>{
-  const mobilePhotos=window.matchMedia('(max-width: 650px)');
-  if(!mobilePhotos.matches) return;
-
   const imageSelector='main img:not(.cinematic-video-thumbnail):not(.cinematic-video-player)';
   const getPageImages=()=>[...document.querySelectorAll(imageSelector)].filter(img=>{
     if(!img.getAttribute('src')||img.closest('.cinematic-video-frame')) return false;
@@ -248,7 +245,7 @@ if(youtubeModal){
   };
 
   document.addEventListener('click',event=>{
-    if(!mobilePhotos.matches||viewer.contains(event.target)) return;
+    if(viewer.contains(event.target)) return;
     const image=event.target.closest(imageSelector);
     const tile=event.target.closest('.collection-tile,.featured-gallery-card');
     const source=image||tile?.querySelector('img:not(.cinematic-video-thumbnail)');
@@ -288,5 +285,4 @@ if(youtubeModal){
       showPhoto(activeIndex+(deltaX<0?1:-1));
     }
   },{passive:true});
-  mobilePhotos.addEventListener?.('change',event=>{if(!event.matches) closeViewer();});
 })();
