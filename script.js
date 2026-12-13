@@ -142,13 +142,46 @@ const openYouTubeModal=frame=>{
   document.body.classList.add('video-modal-open');
   youtubeModal.querySelector('.youtube-video-modal-close')?.focus();
 };
-document.querySelectorAll('.cinematic-video-frame[data-youtube-id]').forEach(frame=>{
-  const activate=()=>openYouTubeModal(frame);
-  frame.addEventListener('click',activate);
-  frame.addEventListener('keydown',event=>{
-    if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
+async function applyVideoManifest(){
+  try{
+    const response=await fetch('assets/video-manifest.json?updated='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error('Video settings are not available');
+    const data=await response.json();
+    (data.videos||[]).forEach((video,index)=>{
+      const frame=document.querySelector('.cinematic-video-frame[data-video-key="'+video.key+'"]');
+      if(!frame)return;
+      frame.dataset.youtubeId=video.youtubeId;
+      frame.dataset.videoTitle=video.title;
+      frame.setAttribute('aria-label','Play '+video.title);
+      const thumbnail=frame.querySelector('.cinematic-video-thumbnail');
+      if(thumbnail){
+        thumbnail.src='https://img.youtube.com/vi/'+encodeURIComponent(video.youtubeId)+'/hqdefault.jpg';
+        thumbnail.alt=video.title+' — Grace Photography video thumbnail';
+      }
+      const card=frame.closest('.cinematic-video-card');
+      const category=(video.category==='traditional'?'TRADITIONAL':'CINEMATIC')+' VIDEO';
+      const caption=card?.querySelector('.cinematic-video-caption b');
+      const captionLabel=card?.querySelector('.cinematic-video-caption span');
+      const frameLabel=frame.querySelector('.cinematic-frame-label');
+      if(caption)caption.textContent=video.title;
+      if(captionLabel)captionLabel.textContent=String(index+1).padStart(2,'0')+' / '+category;
+      if(frameLabel)frameLabel.textContent='FILM '+String(index+1).padStart(2,'0')+' · '+category;
+    });
+  }catch(error){
+    // Existing video IDs in the page remain as a safe fallback.
+  }
+}
+async function bindYouTubeVideoFrames(){
+  await applyVideoManifest();
+  document.querySelectorAll('.cinematic-video-frame[data-youtube-id]').forEach(frame=>{
+    const activate=()=>openYouTubeModal(frame);
+    frame.addEventListener('click',activate);
+    frame.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
+    });
   });
-});
+}
+bindYouTubeVideoFrames();
 if(youtubeModal){
   youtubeModal.querySelectorAll('[data-video-close]').forEach(control=>control.addEventListener('click',closeYouTubeModal));
   document.addEventListener('keydown',event=>{
