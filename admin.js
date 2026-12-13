@@ -102,6 +102,7 @@
     try{
       const user = await validateToken(candidate);
       sessionStorage.setItem(TOKEN_KEY,candidate);
+      tokenInput.value = "";
       document.getElementById("connectedUser").textContent = "@" + user.login;
       document.getElementById("settingsUser").textContent = "@" + user.login;
       loginScreen.hidden = true;
