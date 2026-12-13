@@ -204,12 +204,16 @@
       await githubRequest(REPO_URL + "/contents/" + slot.path.split("/").map(encodeURIComponent).join("/"),{
         method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
-      const image = card.querySelector(".media-preview img");
-      if(image){
-        image.src = rawUrl(slot.path) + "?updated=" + Date.now();
-        image.classList.remove("missing-image");
-        card.querySelector(".media-preview").classList.remove("media-missing");
+      let image = card.querySelector(".media-preview img");
+      const preview = card.querySelector(".media-preview");
+      if(!image){
+        image = document.createElement("img");
+        image.alt = slot.label;
+        image.loading = "lazy";
+        preview.appendChild(image);
       }
+      preview.classList.remove("media-missing");
+      image.src = rawUrl(slot.path) + "?updated=" + Date.now();
       showToast("Updated " + slot.path + ". Vercel will publish the commit.");
     }catch(error){
       showToast("Upload failed: " + error.message,true);
@@ -394,7 +398,12 @@
       fields.className = "admin-video-fields";
       const heading = document.createElement("div");
       heading.className = "wide";
-      heading.innerHTML = "<strong>VIDEO SLOT " + String(index+1).padStart(2,"0") + "</strong> <span class='admin-small'>· " + (video.key==="film-01"||video.key==="film-02"?"Shown on homepage and videos page":"Shown on videos page") + "</span>";
+      const headingTitle = document.createElement("strong");
+      headingTitle.textContent = "VIDEO SLOT " + String(index+1).padStart(2,"0");
+      const headingNote = document.createElement("span");
+      headingNote.className = "admin-small";
+      headingNote.textContent = " · " + (video.key==="film-01"||video.key==="film-02"?"Shown on homepage and videos page":"Shown on videos page");
+      heading.append(headingTitle,headingNote);
       const titleField = makeField("Video title",video.title,"wide");
       titleField.input.dataset.field = "title";
       const urlField = makeField("YouTube URL or video ID", "https://youtu.be/" + video.youtubeId, "wide");
