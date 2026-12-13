@@ -2,19 +2,36 @@
 
 The media manager is available at `/admin.html` after the Vercel deployment completes.
 
-## Secure connection
+## Secure admin login
 
-The portal uses a GitHub fine-grained personal access token. The token is entered by the site owner at sign-in and kept only in the current browser tab's `sessionStorage`. It is not stored in the repository, HTML, CSS, JavaScript, or a public Vercel environment variable.
+The portal uses server-side username/password authentication. The password is stored only as a scrypt hash in Vercel, and the GitHub token is stored only as a Vercel Secret. The browser receives an `HttpOnly; Secure; SameSite=Strict` session cookie that expires after 8 hours. GitHub API writes are proxied through Vercel Functions and restricted to this repository's `assets/` folder on the `main` branch.
 
-1. Sign in to GitHub as `gracephoto27-debug`.
-2. Open https://github.com/settings/personal-access-tokens/new.
-3. Create a fine-grained token. Choose an expiry date (a short expiry is recommended).
-4. Under **Repository access**, choose **Only select repositories**, then select `gracyphotography`.
-5. Under **Repository permissions**, set **Contents** to **Read and write**. Metadata read permission is automatic.
-6. Generate the token and paste it into the Admin Portal connection screen.
-7. The portal verifies the GitHub account and repository write permission before opening the dashboard.
+### One-time Vercel setup
 
-The portal accepts the repository owner account `gracephoto27-debug` only. Never share the token. Sign out after making updates. If a token expires, create a new one and connect again.
+Open **Vercel → gracyphotography project → Settings → Environment Variables** and add these four variables for **Production** (also add Preview if you intend to test the portal on preview deployments):
+
+| Variable | Type | Value |
+|---|---|---|
+| `ADMIN_USERNAME` | Config | Choose the admin login name |
+| `ADMIN_PASSWORD_HASH` | Secret | Scrypt hash generated using the command below |
+| `ADMIN_SESSION_SECRET` | Secret | A random secret of at least 32 characters |
+| `GITHUB_TOKEN` | Secret | Fine-grained GitHub token for this repository |
+
+Generate a password hash on your computer with Node.js. Replace `YOUR_NEW_PASSWORD` locally; do not send the password or hash in chat:
+
+```bash
+node -e "const c=require('crypto');const p=process.argv[1];const s=c.randomBytes(16).toString('hex');console.log('scrypt$'+s+'$'+c.scryptSync(p,s,64).toString('hex'))" "YOUR_NEW_PASSWORD"
+```
+
+Generate the session secret locally:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
+
+For `GITHUB_TOKEN`, create a fine-grained token while signed in as `gracephoto27-debug`: https://github.com/settings/personal-access-tokens/new. Select **Only select repositories → gracyphotography** and grant **Contents: Read and write**. Do not add the token to GitHub source files, browser storage, or chat.
+
+After saving the variables, redeploy the Production deployment in Vercel. The admin portal will then accept the configured username and password.
 
 ## Admin sections
 
@@ -29,7 +46,7 @@ The manager replaces the image at the existing GitHub path. For example, Wedding
 
 `assets/portfolio/wedding-reception/wedding-01.jpg`
 
-The portal converts the uploaded picture to the target slot's existing format, limits its longest side to 2600px, and optimizes it before committing. Image uploads are limited to 10 MB after optimization. The filename and page layout do not change.
+The portal converts the uploaded picture to the target slot's existing format, limits its longest side to 2600px, and optimizes it before committing. Because Vercel Function requests have a payload limit, optimized image uploads are limited to 3 MB. The filename and page layout do not change.
 
 The first homepage hero image is also Featured Gallery image 01, so it is shown as a shared slot and cannot be removed from the portal. Other portfolio image files can be removed; the corresponding site image slot will then be blank until a replacement is uploaded.
 
@@ -41,4 +58,4 @@ Large MP4 files are not uploaded to GitHub by this portal. Use YouTube links for
 
 ## Publishing
 
-Each successful replacement creates a commit on the `main` branch. When the repository is connected to Vercel with Git deployments enabled, Vercel builds and publishes the new site automatically. Use a hard refresh (Ctrl + Shift + R) after deployment if a browser shows cached images.
+Each successful replacement creates a commit on the `main` branch. When the repository is connected to Vercel with Git deployments enabled, Vercel builds and publishes the new site automatically.
