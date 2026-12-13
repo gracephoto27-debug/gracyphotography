@@ -69,3 +69,10 @@ Theme scope note: the homepage keeps its original pre–Golden Hour theme; the f
 - Added a Housewarming / Grahapravesam collection immediately after Maternity Photography, with a dedicated `housewarming-grahapravesam.html` gallery page.
 - Each new page has six image-ready slots. The homepage rows show the first four images.
 - Upload paths and exact filenames are documented in `ASSET-UPLOAD-GUIDE.md` and in each new asset folder's `README.md`.
+
+
+## Admin portal
+- Open `admin.html` on the deployed website to manage media.
+- The portal uses a GitHub fine-grained token restricted to this repository (Contents: Read and write). The token is held only in the browser tab session and is never committed to the repository.
+- Home Page and Images sections replace fixed asset paths; Videos edits `assets/video-manifest.json`.
+- Read [ADMIN-PORTAL-SETUP.md](ADMIN-PORTAL-SETUP.md) for token creation, section coverage, upload limits and publishing workflow.
