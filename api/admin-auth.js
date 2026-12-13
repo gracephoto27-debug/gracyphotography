@@ -87,7 +87,11 @@ async function handler(req, res) {
   res.setHeader("Referrer-Policy", "same-origin");
 
   if (req.method === "GET") {
-    return json(res, 200, { authenticated: validSession(req) });
+    const authenticated = validSession(req);
+    return json(res, 200, {
+      authenticated: authenticated,
+      user: authenticated ? process.env.ADMIN_USERNAME : null
+    });
   }
 
   if (req.method !== "POST") {
