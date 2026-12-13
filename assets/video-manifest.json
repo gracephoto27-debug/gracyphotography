@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "videos": [
+    {
+      "key": "film-01",
+      "youtubeId": "xtEa_RnWrok",
+      "category": "cinematic",
+      "title": "Cinematic Wedding Film"
+    },
+    {
+      "key": "film-02",
+      "youtubeId": "ktrG7TtPiZE",
+      "category": "traditional",
+      "title": "Traditional Wedding Film"
+    },
+    {
+      "key": "film-03",
+      "youtubeId": "LnfIo56Nj5U",
+      "category": "cinematic",
+      "title": "Cinematic Film 02"
+    },
+    {
+      "key": "film-04",
+      "youtubeId": "aMRnPY44444",
+      "category": "traditional",
+      "title": "Traditional Film 02"
+    },
+    {
+      "key": "film-05",
+      "youtubeId": "p0hEffVUulE",
+      "category": "cinematic",
+      "title": "Cinematic Film 03"
+    },
+    {
+      "key": "film-06",
+      "youtubeId": "9mJ0Jz4MrpQ",
+      "category": "traditional",
+      "title": "Traditional Film 03"
+    }
+  ]
+}
