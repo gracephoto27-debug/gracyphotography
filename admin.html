@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#081321">
+  <title>Grace Photography | Admin Portal</title>
+  <link rel="icon" type="image/png" href="assets/grace-photography-logo.png">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <section class="admin-login-wrap" id="loginScreen">
+    <div class="admin-login-card">
+      <div class="admin-login-brand">
+        <img src="assets/grace-photography-logo.png" alt="Grace Photography">
+        <span>CONTENT MANAGER</span>
+      </div>
+      <p class="admin-kicker">GRACE PHOTOGRAPHY · LIVE MANAGER</p>
+      <h1>Admin Portal</h1>
+      <p class="admin-login-copy">Connect the Grace Photography GitHub repository to replace homepage photos, portfolio images and video links. Changes are committed to the website repository and published by Vercel.</p>
+      <form id="connectForm">
+        <label for="githubToken">Fine-grained GitHub access token</label>
+        <input id="githubToken" name="token" type="password" autocomplete="off" placeholder="github_pat_••••••••••••••••" required>
+        <button class="admin-primary" type="submit" id="connectButton">Connect Repository <span>→</span></button>
+      </form>
+      <div class="admin-login-help">
+        <strong>One-time setup</strong>
+        <ol>
+          <li>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub fine-grained token</a> while signed in to <b>gracephoto27-debug</b>.</li>
+          <li>Give it access to <b>Only this repository: gracyphotography</b>.</li>
+          <li>Set <b>Repository permissions → Contents → Read and write</b>. Metadata read access is automatic.</li>
+          <li>Choose a short expiry, then paste the token above. Do not share it with anyone.</li>
+        </ol>
+      </div>
+      <p class="admin-login-note">Your token is kept only in this browser tab's session storage. It is not written into the website files. Sign out to clear it.</p>
+      <div class="admin-status" id="loginStatus" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="admin-shell" id="adminApp" hidden>
+    <aside class="admin-sidebar">
+      <a class="admin-sidebar-brand" href="index.html" target="_blank" rel="noopener">
+        <img src="assets/grace-photography-logo.png" alt="Grace Photography logo">
+        <span>PHOTOGRAPHY</span>
+      </a>
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button class="active" type="button" data-page="dashboard">Dashboard</button>
+        <button type="button" data-page="home">Home Page</button>
+        <button type="button" data-page="images">Images</button>
+        <button type="button" data-page="videos">Videos</button>
+        <button type="button" data-page="settings">Settings</button>
+      </nav>
+      <div class="admin-sidebar-bottom">
+        <span class="connection-indicator">● Live GitHub connection</span>
+        <span class="connected-user" id="connectedUser">Connected</span>
+        <button class="admin-logout" type="button" id="logoutButton">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <p class="admin-kicker">GRACE PHOTOGRAPHY · LIVE MANAGER</p>
+          <h1 id="pageTitle">Admin Dashboard</h1>
+        </div>
+        <div class="admin-top-actions">
+          <a href="index.html" target="_blank" rel="noopener noreferrer">Open Website ↗</a>
+          <button type="button" id="refreshButton">Refresh</button>
+        </div>
+      </header>
+
+      <section class="admin-page-panel" id="page-dashboard">
+        <div class="admin-stat-grid">
+          <article class="admin-stat"><strong id="imageCount">110</strong><span>IMAGE SLOTS</span></article>
+          <article class="admin-stat"><strong id="videoCount">6</strong><span>VIDEO LINKS</span></article>
+          <article class="admin-stat"><strong>7</strong><span>PORTFOLIO COLLECTIONS</span></article>
+          <article class="admin-stat"><strong>main</strong><span>GITHUB BRANCH</span></article>
+        </div>
+        <section class="admin-panel-card">
+          <h2>How live publishing works</h2>
+          <p class="admin-muted">Choose a section, select a fixed image slot, and upload its replacement. The portal updates the existing filename in GitHub. Vercel then rebuilds the public website from the commit. Your page layout, captions and image order stay in place.</p>
+          <div class="admin-info-callout"><b>Fixed filenames:</b> for example, replacing <code>wedding-01.jpg</code> updates <code>assets/portfolio/wedding-reception/wedding-01.jpg</code>. Do not rename files outside this portal; each slot is connected to its existing website path.</div>
+        </section>
+        <section class="admin-panel-card">
+          <h2>Manage your content</h2>
+          <div class="admin-quick-grid">
+            <button type="button" data-open-page="home"><b>Home Page</b><span>Replace the three hero images.</span></button>
+            <button type="button" data-open-page="images"><b>Portfolio Images</b><span>Manage all seven collections and gallery slots.</span></button>
+            <button type="button" data-open-page="videos"><b>Cinematic &amp; Traditional Videos</b><span>Change the six YouTube links and titles.</span></button>
+          </div>
+        </section>
+        <section class="admin-panel-card">
+          <h2>Publishing status</h2>
+          <p class="admin-muted" id="dashboardStatus">Connected to the Grace Photography repository.</p>
+          <p class="admin-small">Every successful update creates a GitHub commit on the main branch. Vercel deployment begins automatically when its Git integration is connected.</p>
+        </section>
+      </section>
+
+      <section class="admin-page-panel" id="page-home" hidden>
+        <section class="admin-panel-card">
+          <h2>Homepage Hero Images</h2>
+          <p class="admin-muted">Replace the three homepage slides without changing the homepage layout or text.</p>
+          <div class="admin-media-grid" id="homeImageGrid"></div>
+        </section>
+        <section class="admin-panel-card">
+          <h2>Homepage Featured Gallery</h2>
+          <p class="admin-muted">The first gallery image is shared with the first homepage hero image. Replacing it updates both places.</p>
+          <div class="admin-media-grid" id="homeGalleryGrid"></div>
+        </section>
+      </section>
+
+      <section class="admin-page-panel" id="page-images" hidden>
+        <section class="admin-panel-card">
+          <h2>Image Manager</h2>
+          <p class="admin-muted">Every collection slot keeps its exact website filename. Replace a photo to update the live page in the same position.</p>
+          <div class="admin-tabs" id="imageTabs" role="tablist" aria-label="Image collections"></div>
+          <div class="admin-media-grid" id="collectionImageGrid"></div>
+        </section>
+      </section>
+
+      <section class="admin-page-panel" id="page-videos" hidden>
+        <section class="admin-panel-card">
+          <h2>Cinematic &amp; Traditional Video Manager</h2>
+          <p class="admin-muted">Add or replace the YouTube link for each video. The thumbnail is generated from YouTube and the film plays in the website's on-page video player.</p>
+          <div class="admin-video-list" id="videoEditor"></div>
+          <div class="admin-form-actions">
+            <button class="admin-primary" type="button" id="saveVideosButton">Save All Video Changes <span>→</span></button>
+            <span class="admin-small" id="videoSaveStatus"></span>
+          </div>
+        </section>
+      </section>
+
+      <section class="admin-page-panel" id="page-settings" hidden>
+        <section class="admin-panel-card">
+          <h2>Repository connection</h2>
+          <dl class="admin-settings-list">
+            <div><dt>Repository</dt><dd>gracephoto27-debug/gracyphotography</dd></div>
+            <div><dt>Branch</dt><dd>main</dd></div>
+            <div><dt>Connected GitHub user</dt><dd id="settingsUser">—</dd></div>
+            <div><dt>Access</dt><dd>Contents read and write</dd></div>
+            <div><dt>Token storage</dt><dd>Current browser tab session only</dd></div>
+          </dl>
+        </section>
+        <section class="admin-panel-card">
+          <h2>Important notes</h2>
+          <ul class="admin-notes">
+            <li>Use a fine-grained token limited to this repository only.</li>
+            <li>Keep the token private. Anyone who has it can edit the repository content allowed by its permissions.</li>
+            <li>Use JPG files for JPG slots and PNG files for PNG slots. The portal can convert other common image formats to match the slot.</li>
+            <li>Large video files are not uploaded to GitHub here. Add or replace YouTube links in the Videos section instead.</li>
+            <li>Sign out when you finish. This clears the token from this tab's session storage.</li>
+          </ul>
+          <button class="admin-danger" type="button" id="settingsLogoutButton">Sign Out</button>
+        </section>
+      </section>
+      <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <script src="admin.js" defer></script>
+</body>
+</html>
