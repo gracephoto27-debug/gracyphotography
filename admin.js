@@ -4,16 +4,15 @@
   const REPO = "gracyphotography";
   const BRANCH = "main";
   const API = "https://api.github.com";
-  const TOKEN_KEY = "gracePhotographyAdminToken";
   const REPO_URL = API + "/repos/" + OWNER + "/" + REPO;
   const loginScreen = document.getElementById("loginScreen");
   const adminApp = document.getElementById("adminApp");
   const connectForm = document.getElementById("connectForm");
-  const tokenInput = document.getElementById("githubToken");
+  const usernameInput = document.getElementById("adminUsername");
+  const passwordInput = document.getElementById("adminPassword");
   const connectButton = document.getElementById("connectButton");
   const loginStatus = document.getElementById("loginStatus");
   const toast = document.getElementById("adminToast");
-  let token = "";
   let manifest = null;
   let currentImageCategory = "wedding";
   let toastTimer = null;
@@ -64,71 +63,81 @@
   }
   function authHeaders(){
     return {
-      "Authorization":"Bearer " + token,
       "Accept":"application/vnd.github+json",
       "X-GitHub-Api-Version":"2022-11-28"
     };
   }
   async function githubRequest(url,options){
+    const parsed = new URL(url,window.location.href);
+    const prefix = new URL(REPO_URL).pathname + "/contents/";
+    if(!parsed.pathname.startsWith(prefix))throw new Error("This admin action is not permitted.");
+    const assetPath = parsed.pathname.slice(prefix.length).split("/").map(part=>decodeURIComponent(part)).join("/");
+    const proxyUrl = "/api/admin-github?path=" + encodeURIComponent(assetPath);
     const opts = options || {};
     opts.headers = Object.assign({},authHeaders(),opts.headers || {});
-    const response = await fetch(url,opts);
+    const response = await fetch(proxyUrl,Object.assign({},opts,{credentials:"same-origin"}));
     const bodyText = await response.text();
     let body = null;
     try{body = bodyText ? JSON.parse(bodyText) : null;}catch(_e){body = {message:bodyText};}
     if(!response.ok){
-      const detail = body && body.message ? body.message : ("HTTP " + response.status);
+      const detail = body && body.message ? body.message : (body && body.error ? body.error : ("HTTP " + response.status));
       throw new Error(detail);
     }
     return body;
   }
-  async function validateToken(candidate){
-    token = candidate;
-    const user = await githubRequest(API + "/user");
-    if(!user || user.login !== OWNER){
-      token = "";
-      throw new Error("Please connect with the GitHub owner account " + OWNER + ".");
-    }
-    const repo = await githubRequest(REPO_URL);
-    if(repo.full_name !== OWNER + "/" + REPO || !repo.permissions || repo.permissions.push !== true){
-      token = "";
-      throw new Error("This token must have Contents read/write access to " + OWNER + "/" + REPO + ".");
-    }
-    return user;
+  async function openAdmin(user){
+    document.getElementById("connectedUser").textContent = "@" + user;
+    document.getElementById("settingsUser").textContent = "@" + user;
+    loginScreen.hidden = true;
+    adminApp.hidden = false;
+    await loadVideos();
+    renderHomeImages();
+    renderGalleryImages();
+    renderImageTabs();
+    updateDashboard();
+    showPage("dashboard");
+    showToast("Signed in securely. Connected to " + OWNER + "/" + REPO + ".");
   }
-  async function connect(candidate){
-    setLoginStatus("Checking GitHub access…",true);
+  async function connect(username,password){
+    setLoginStatus("Checking admin sign-in…",true);
     connectButton.disabled = true;
     try{
-      const user = await validateToken(candidate);
-      sessionStorage.setItem(TOKEN_KEY,candidate);
-      tokenInput.value = "";
-      document.getElementById("connectedUser").textContent = "@" + user.login;
-      document.getElementById("settingsUser").textContent = "@" + user.login;
-      loginScreen.hidden = true;
-      adminApp.hidden = false;
-      await loadVideos();
-      renderHomeImages();
-      renderGalleryImages();
-      renderImageTabs();
-      updateDashboard();
-      showPage("dashboard");
-      showToast("Connected to " + OWNER + "/" + REPO + ".");
+      const response = await fetch("/api/admin-auth",{
+        method:"POST",
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({action:"login",username:username,password:password})
+      });
+      const result = await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error || "Could not sign in.");
+      passwordInput.value = "";
+      await openAdmin(result.user || username);
     }catch(error){
-      token = "";
-      sessionStorage.removeItem(TOKEN_KEY);
-      setLoginStatus(error.message || "Could not connect to GitHub.",false);
+      setLoginStatus(error.message || "Could not sign in.",false);
     }finally{
       connectButton.disabled = false;
     }
   }
-  function signOut(){
-    token = "";
-    sessionStorage.removeItem(TOKEN_KEY);
+  async function restoreSession(){
+    try{
+      const response = await fetch("/api/admin-auth",{credentials:"same-origin",cache:"no-store"});
+      const result = await response.json().catch(()=>({}));
+      if(response.ok && result.authenticated)await openAdmin(result.user || "Admin");
+    }catch(_error){}
+  }
+  async function signOut(){
+    try{
+      await fetch("/api/admin-auth",{
+        method:"POST",
+        credentials:"same-origin",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({action:"logout"})
+      });
+    }catch(_error){}
     adminApp.hidden = true;
     loginScreen.hidden = false;
-    tokenInput.value = "";
-    setLoginStatus("Signed out. Reconnect with your fine-grained GitHub token.",true);
+    passwordInput.value = "";
+    setLoginStatus("Signed out.",true);
   }
   function pathUrl(path){
     return REPO_URL + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + BRANCH;
@@ -188,7 +197,7 @@
     bitmap.close();
     const blob = await new Promise(resolve=>canvas.toBlob(resolve,mime,mime==="image/jpeg"||mime==="image/webp"?0.9:undefined));
     if(!blob)throw new Error("Image conversion failed. Try another file.");
-    if(blob.size>10*1024*1024)throw new Error("The optimized image is larger than 10 MB. Choose a smaller image.");
+    if(blob.size>3*1024*1024)throw new Error("The optimized image is larger than 3 MB. Choose a smaller image.");
     const data = new Uint8Array(await blob.arrayBuffer());
     return {content:bytesToBase64(data),size:blob.size};
   }
@@ -474,11 +483,14 @@
 
   connectForm.addEventListener("submit",event=>{
     event.preventDefault();
-    const candidate = tokenInput.value.trim();
-    if(!candidate){setLoginStatus("Paste your fine-grained GitHub token first.",false);return;}
-    connect(candidate);
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+    if(!username || !password){
+      setLoginStatus("Enter your admin username and password.",false);
+      return;
+    }
+    connect(username,password);
   });
-  const existingToken = sessionStorage.getItem(TOKEN_KEY);
-  if(existingToken)connect(existingToken);
+  restoreSession();
   updateDashboard();
 })();
