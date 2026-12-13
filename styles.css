@@ -2815,3 +2815,43 @@ img,video { max-width:100%; }
     flex-basis:154px !important;
   }
 }
+
+
+/* Footer admin access button — separate from the public navigation and page sections. */
+.footer-admin-access{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:27px 18px;
+  background:#07111f;
+  border-top:1px solid rgba(242,184,102,.14);
+}
+.footer-admin-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  min-width:176px;
+  padding:13px 20px;
+  border:1px solid rgba(242,184,102,.62);
+  color:#fff;
+  background:transparent;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.footer-admin-button span{font-size:17px;line-height:1;color:#f2b866}
+.footer-admin-button:hover,.footer-admin-button:focus-visible{
+  background:#f2b866;
+  border-color:#f2b866;
+  color:#24170f;
+  outline:none;
+}
+.footer-admin-button:hover span,.footer-admin-button:focus-visible span{color:#24170f}
+@media(max-width:650px){
+  .footer-admin-access{padding:20px 14px}
+  .footer-admin-button{min-width:160px;padding:12px 17px;font-size:11px}
+}
