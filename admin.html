@@ -20,20 +20,18 @@
       <h1>Admin Portal</h1>
       <p class="admin-login-copy">Connect the Grace Photography GitHub repository to replace homepage photos, portfolio images and video links. Changes are committed to the website repository and published by Vercel.</p>
       <form id="connectForm">
-        <label for="githubToken">Fine-grained GitHub access token</label>
-        <input id="githubToken" name="token" type="password" autocomplete="off" placeholder="github_pat_••••••••••••••••" required>
-        <button class="admin-primary" type="submit" id="connectButton">Connect Repository <span>→</span></button>
+        <label for="adminUsername">Admin username</label>
+        <input id="adminUsername" name="username" type="text" autocomplete="username" maxlength="100" placeholder="Enter admin username" required>
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Enter admin password" required>
+        <button class="admin-primary" type="submit" id="connectButton">Sign In <span>→</span></button>
       </form>
       <div class="admin-login-help">
-        <strong>One-time setup</strong>
-        <ol>
-          <li>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub fine-grained token</a> while signed in to <b>gracephoto27-debug</b>.</li>
-          <li>Give it access to <b>Only this repository: gracyphotography</b>.</li>
-          <li>Set <b>Repository permissions → Contents → Read and write</b>. Metadata read access is automatic.</li>
-          <li>Choose a short expiry, then paste the token above. Do not share it with anyone.</li>
-        </ol>
+        <strong>Secure admin access</strong>
+        <p>Sign-in is verified on the server. Your password and GitHub token are never stored in this page or browser storage. The repository token stays in Vercel environment variables, and this page receives an encrypted, HttpOnly session cookie.</p>
+        <p>For first-time setup, add the four server variables listed in <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">Vercel Project Settings → Environment Variables</a>.</p>
       </div>
-      <p class="admin-login-note">Your token is kept only in this browser tab's session storage. It is not written into the website files. Sign out to clear it.</p>
+      <p class="admin-login-note">Admin sessions expire automatically after 8 hours. Sign out when finished.</p>
       <div class="admin-status" id="loginStatus" role="status" aria-live="polite"></div>
     </div>
   </section>
