@@ -2817,41 +2817,35 @@ img,video { max-width:100%; }
 }
 
 
-/* Footer admin access button — separate from the public navigation and page sections. */
-.footer-admin-access{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:27px 18px;
-  background:#07111f;
-  border-top:1px solid rgba(242,184,102,.14);
-}
-.footer-admin-button{
+/* Compact Admin Portal link inside the existing footer bottom row. */
+.footer-bottom .footer-admin-button{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:24px;
-  min-width:176px;
-  padding:13px 20px;
-  border:1px solid rgba(242,184,102,.62);
-  color:#fff;
+  gap:12px;
+  padding:7px 12px;
+  border:1px solid rgba(242,184,102,.55);
+  color:#f2b866;
   background:transparent;
   font-family:inherit;
-  font-size:12px;
+  font-size:10px;
   font-weight:600;
-  letter-spacing:.04em;
+  line-height:1.2;
+  letter-spacing:.03em;
   text-decoration:none;
+  white-space:nowrap;
   transition:background .2s ease,color .2s ease,border-color .2s ease;
 }
-.footer-admin-button span{font-size:17px;line-height:1;color:#f2b866}
-.footer-admin-button:hover,.footer-admin-button:focus-visible{
+.footer-bottom .footer-admin-button span{font-size:14px;line-height:1;color:#f2b866}
+.footer-bottom .footer-admin-button:hover,
+.footer-bottom .footer-admin-button:focus-visible{
   background:#f2b866;
   border-color:#f2b866;
   color:#24170f;
   outline:none;
 }
-.footer-admin-button:hover span,.footer-admin-button:focus-visible span{color:#24170f}
+.footer-bottom .footer-admin-button:hover span,
+.footer-bottom .footer-admin-button:focus-visible span{color:#24170f}
 @media(max-width:650px){
-  .footer-admin-access{padding:20px 14px}
-  .footer-admin-button{min-width:160px;padding:12px 17px;font-size:11px}
+  .footer-bottom .footer-admin-button{padding:7px 11px;font-size:10px}
 }
