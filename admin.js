@@ -299,7 +299,7 @@
     renderMediaGrid("homeImageGrid",homeSlots);
   }
   function renderGalleryImages(){
-    renderMediaGrid("homeGalleryGrid",[Object.assign({},homeSlots[0],{label:"Featured Gallery — Image 01 (shared homepage hero)"}),...gallerySlots]);
+    renderMediaGrid("homeGalleryGrid",[Object.assign({},homeSlots[0],{label:"Featured Gallery — Image 01 (shared hero and About image)"}),...gallerySlots]);
   }
   function renderImageTabs(){
     const tabs = document.getElementById("imageTabs");
@@ -321,7 +321,7 @@
   }
   function renderCurrentCollection(){
     let slots = [];
-    if(currentImageCategory==="gallery")slots = [Object.assign({},homeSlots[0],{label:"Featured Gallery — Image 01 (shared homepage hero)"}),...gallerySlots];
+    if(currentImageCategory==="gallery")slots = [Object.assign({},homeSlots[0],{label:"Featured Gallery — Image 01 (shared hero and About image)"}),...gallerySlots];
     else if(currentImageCategory==="brand")slots = brandSlots;
     else{
       const group = imageGroups.find(item=>item.id===currentImageCategory);
