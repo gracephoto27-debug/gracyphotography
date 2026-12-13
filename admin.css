@@ -20,8 +20,8 @@ a{color:var(--admin-gold)}
 .admin-login-copy,.admin-muted{font-size:13px;line-height:1.7;color:var(--admin-muted)}
 #connectForm{display:grid;gap:10px;margin:25px 0 18px}
 #connectForm label{font-size:12px;color:#dbe5f0}
-#githubToken{background:#07111f;border:1px solid #3a4e65;color:#fff;padding:14px 15px;outline:none;width:100%;border-radius:2px}
-#githubToken:focus{border-color:var(--admin-gold);box-shadow:0 0 0 2px #dcb36c22}
+#adminUsername,#adminPassword{background:#07111f;border:1px solid #3a4e65;color:#fff;padding:14px 15px;outline:none;width:100%;border-radius:2px}
+#adminUsername:focus,#adminPassword:focus{border-color:var(--admin-gold);box-shadow:0 0 0 2px #dcb36c22}
 .admin-primary,.admin-danger{border:1px solid var(--admin-gold);background:var(--admin-gold);color:#1e170d;padding:13px 16px;font-weight:700;cursor:pointer}
 .admin-primary:hover{filter:brightness(1.07)}
 .admin-primary:disabled{opacity:.55;cursor:wait}
