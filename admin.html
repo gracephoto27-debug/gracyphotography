@@ -8,6 +8,57 @@
   <title>Grace Photography | Admin Login</title>
   <link rel="icon" type="image/png" href="assets/grace-photography-logo.png">
   <link rel="stylesheet" href="admin.css">
+
+  <style>
+    .admin-login-wrap{
+      min-height:100svh;padding:32px 18px;display:grid;place-items:center;
+      background:radial-gradient(ellipse at 50% 12%,#1a2e49 0%,#0b192b 42%,#050c16 100%);
+    }
+    .admin-login-card{
+      width:min(100%,440px);padding:clamp(26px,5vw,46px);
+      border:1px solid rgba(220,179,108,.28);border-radius:22px;
+      background:linear-gradient(155deg,rgba(13,29,48,.98),rgba(5,14,25,.98));
+      box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.04);
+    }
+    .admin-login-brand{justify-content:center;margin:0 0 26px}
+    .admin-login-brand img{width:190px;height:76px;object-fit:contain}
+    .admin-login-kicker,.admin-login-card>.admin-kicker{
+      text-align:center;color:var(--admin-gold);font-size:10px;letter-spacing:3.5px;
+      margin:0 0 12px;
+    }
+    .admin-login-card h1{
+      text-align:center;font-size:clamp(29px,5vw,36px);font-weight:600;
+      letter-spacing:-1.1px;margin:0 0 8px;color:#f7f8fb;
+    }
+    .admin-login-copy{
+      text-align:center;font-size:13px;color:#9eafc4;margin:0 0 28px;
+    }
+    #connectForm{display:grid;gap:10px;margin:0}
+    #connectForm label{font-size:12px;font-weight:600;color:#dce5ef;margin-top:5px}
+    #adminUsername,#adminPassword{
+      height:52px;padding:0 16px;border-radius:10px;background:#081626;
+      border:1px solid #2b4058;color:#f7f8fb;font-size:14px;transition:border-color .2s,box-shadow .2s;
+    }
+    #adminUsername::placeholder,#adminPassword::placeholder{color:#71839a}
+    #adminUsername:focus,#adminPassword:focus{
+      border-color:var(--admin-gold);box-shadow:0 0 0 3px rgba(220,179,108,.12);outline:none;
+    }
+    #connectButton{
+      height:52px;margin-top:12px;border-radius:10px;border:0;
+      background:linear-gradient(110deg,#e6c486,#cda15c);color:#17130d;
+      font-size:14px;font-weight:700;letter-spacing:.2px;
+      box-shadow:0 9px 24px rgba(205,161,92,.16);
+    }
+    #connectButton span{font-size:19px}
+    .admin-login-note{text-align:center;margin:22px 0 0;color:#72839a;font-size:10px;letter-spacing:.4px}
+    .admin-status{text-align:center;margin-top:13px;min-height:18px}
+    @media(max-width:480px){
+      .admin-login-wrap{padding:20px 14px}
+      .admin-login-card{padding:27px 21px;border-radius:18px}
+      .admin-login-brand img{width:170px;height:68px}
+    }
+  </style>
+
 </head>
 <body class="admin-page">
   <section class="admin-login-wrap" id="loginScreen">
