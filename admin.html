@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#081321">
-  <title>Grace Photography | Admin Portal</title>
+  <title>Grace Photography | Admin Login</title>
   <link rel="icon" type="image/png" href="assets/grace-photography-logo.png">
   <link rel="stylesheet" href="admin.css">
 </head>
@@ -14,25 +14,19 @@
     <div class="admin-login-card">
       <div class="admin-login-brand">
         <img src="assets/grace-photography-logo.png" alt="Grace Photography">
-        <span>CONTENT MANAGER</span>
       </div>
-      <p class="admin-kicker">GRACE PHOTOGRAPHY · LIVE MANAGER</p>
-      <h1>Admin Portal</h1>
-      <p class="admin-login-copy">Connect the Grace Photography GitHub repository to replace homepage photos, portfolio images and video links. Changes are committed to the website repository and published by Vercel.</p>
+      <p class="admin-kicker">STUDIO MANAGEMENT</p>
+      <h1>Welcome Back</h1>
+      <p class="admin-login-copy">Sign in to manage your photography website.</p>
       <form id="connectForm">
-        <label for="adminUsername">Admin username</label>
-        <input id="adminUsername" name="username" type="text" autocomplete="username" maxlength="100" placeholder="Enter admin username" required>
+        <label for="adminUsername">Username</label>
+        <input id="adminUsername" name="username" type="text" autocomplete="username" maxlength="100" placeholder="Enter your username" required>
         <label for="adminPassword">Password</label>
-        <input id="adminPassword" name="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Enter admin password" required>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Enter your password" required>
         <button class="admin-primary" type="submit" id="connectButton">Sign In <span>→</span></button>
       </form>
-      <div class="admin-login-help">
-        <strong>Secure admin access</strong>
-        <p>Sign-in is verified on the server. Your password and GitHub token are never stored in this page or browser storage. The repository token stays in Vercel environment variables, and this page receives a signed, HttpOnly session cookie.</p>
-        <p>For first-time setup, add the four server variables listed in <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">Vercel Project Settings → Environment Variables</a>.</p>
-      </div>
-      <p class="admin-login-note">Admin sessions expire automatically after 8 hours. Sign out when finished.</p>
       <div class="admin-status" id="loginStatus" role="status" aria-live="polite"></div>
+      <p class="admin-login-note">© Grace Photography</p>
     </div>
   </section>
 
