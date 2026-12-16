@@ -289,6 +289,19 @@ if(youtubeModal){
     openViewer(source);
   },true);
 
+
+  // Modeling gallery tiles are keyboard-accessible; clicking any part of a tile
+  // uses the same full-screen viewer as the other portfolio galleries.
+  document.querySelectorAll('[data-photo-viewer]').forEach(tile=>{
+    tile.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){
+        event.preventDefault();
+        const photo=tile.querySelector('img:not(.cinematic-video-thumbnail)');
+        if(photo) openViewer(photo);
+      }
+    });
+  });
+
   closeButton.addEventListener('click',closeViewer);
   previousButton.addEventListener('click',()=>showPhoto(activeIndex-1));
   nextButton.addEventListener('click',()=>showPhoto(activeIndex+1));
