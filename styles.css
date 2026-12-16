@@ -2849,3 +2849,20 @@ img,video { max-width:100%; }
 @media(max-width:650px){
   .footer-bottom .footer-admin-button{padding:7px 11px;font-size:10px}
 }
+
+
+/* Modeling Shoot: keep the upper portrait area in view so faces remain visible. */
+body .modeling-slot-one .tile-photo,
+body .modeling-slot-two .tile-photo,
+body .modeling-slot-three .tile-photo,
+body .modeling-slot-four .tile-photo,
+body.collection-page .collection-page-grid [class*="modeling-page-slot-"] .tile-photo {
+  object-position:center 10% !important;
+}
+body.collection-page .collection-page-grid [data-photo-viewer] {
+  cursor:zoom-in;
+}
+body.collection-page .collection-page-grid [data-photo-viewer]:focus-visible {
+  outline:2px solid #e2bd7e;
+  outline-offset:3px;
+}
