@@ -172,6 +172,8 @@ async function applyVideoManifest(){
   }
 }
 async function bindYouTubeVideoFrames(){
+  const videoFrames=document.querySelectorAll('.cinematic-video-frame[data-youtube-id]');
+  if(!videoFrames.length)return;
   await applyVideoManifest();
   document.querySelectorAll('.cinematic-video-frame[data-youtube-id]').forEach(frame=>{
     const activate=()=>openYouTubeModal(frame);
